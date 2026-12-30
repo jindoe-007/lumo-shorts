@@ -56,14 +56,14 @@ export async function studio(renderer: Awaited<ReturnType<typeof engine>>, initi
   const opened = new Set<string>()
   let castAll = false
   const gestures = [
-    ['Zugreifen · Grant', 1, 0],
-    ['Zugreifen · June', 1, 1],
-    ['Prüfender Blick', 2, 0],
-    ['Grinsen', 3, 1],
-    ['Duell', 4, 0],
-    ['Erschrecken', 5, 0],
-    ['Nach oben schauen', 6, 1],
-    ['Schlussblick', 8, 0],
+    ['Reach · Grant', 1, 0],
+    ['Reach · June', 1, 1],
+    ['Suspicious Look', 2, 0],
+    ['Smirk', 3, 1],
+    ['Standoff', 4, 0],
+    ['Recoil', 5, 0],
+    ['Look Up', 6, 1],
+    ['Final Look', 8, 0],
   ] as const
   const params = new URLSearchParams(location.search)
   let reviewing = !params.has('detail') && !params.has('pilot')
@@ -100,7 +100,7 @@ export async function studio(renderer: Awaited<ReturnType<typeof engine>>, initi
         p = validate(await api('open?id=' + encodeURIComponent(params.get('project')!)))
       else if (localStorage.getItem(draft)) p = validate(JSON.parse(localStorage.getItem(draft)!))
     } catch {
-      notify('Projekt nicht lesbar. Pilot geöffnet.')
+      notify('Could not read project. Opened pilot episode.')
     }
   const undo: Snapshot[] = [],
     redo: Snapshot[] = []
@@ -125,9 +125,9 @@ export async function studio(renderer: Awaited<ReturnType<typeof engine>>, initi
         if (location.search.includes('project=') || location.search.includes('pommes'))
           history.replaceState(null, '', location.pathname)
       }
-      el('status').textContent = 'Entwurf lokal'
+      el('status').textContent = 'Local draft'
     } catch {
-      notify('Entwurf zu groß. Bitte in Projekte speichern.')
+      notify('Draft too large. Save to Projects.')
     }
     btn('undo', !undo.length)
     btn('redo', !redo.length)
@@ -155,8 +155,8 @@ export async function studio(renderer: Awaited<ReturnType<typeof engine>>, initi
       validate(p)
       const rev = revision
       await api('save?id=' + p.id, p)
-      if (rev === revision) el('status').textContent = 'Gespeichert'
-      notify('Projekt gespeichert')
+      if (rev === revision) el('status').textContent = 'Saved'
+      notify('Project saved')
     } catch (e) {
       notify(String(e))
     }
@@ -168,13 +168,13 @@ export async function studio(renderer: Awaited<ReturnType<typeof engine>>, initi
     pause()
     const modal = el('modal') as HTMLDialogElement
     modal.innerHTML =
-      '<div class="bar"><h2>Meine Vorlagen</h2><button id="dismiss">×</button></div><p class="hint">Speichere die Auswahl in diesem Browser. Szenen werden hinter dem aktiven Clip eingefügt, Figuren und Objekte direkt auf der Bühne.</p><input id="templateName" maxlength="70" aria-label="Vorlagenname"><button id="remember" class="accent"></button><hr><div id="saved"></div>'
+      '<div class="bar"><h2>My Templates</h2><button id="dismiss">×</button></div><p class="hint">Save the selection in this browser. Scenes are inserted after the active clip; characters and props go straight onto the stage.</p><input id="templateName" maxlength="70" aria-label="Template name"><button id="remember" class="accent"></button><hr><div id="saved"></div>'
     const obj = picked(),
       s = current().s
     el('dismiss').onclick = () => modal.close()
     input('templateName').value = obj?.name || s.name
-    const kind = obj ? (obj.type === 'cast' ? 'Figur' : 'Objekt') : 'Szene'
-    el('remember').textContent = kind + ' als Vorlage speichern'
+    const kind = obj ? (obj.type === 'cast' ? 'Character' : 'Prop') : 'Scene'
+    el('remember').textContent = 'Save ' + kind + ' as Template'
     function update() {
       try {
         localStorage.setItem(storeKey, JSON.stringify(templates))
@@ -191,7 +191,7 @@ export async function studio(renderer: Awaited<ReturnType<typeof engine>>, initi
             esc(v.label) +
             '</button><button class="mini" data-unpin="' +
             i +
-            '">Entfernen</button></div>',
+            '">Remove</button></div>',
         )
         .join('')
       el('saved')
@@ -214,7 +214,7 @@ export async function studio(renderer: Awaited<ReturnType<typeof engine>>, initi
                 insert(duplicate(v.clip))
                 return
               }
-              if (s.layers.length >= 36) return notify('Maximal 36 Ebenen pro Szene.')
+              if (s.layers.length >= 36) return notify('Maximum 36 layers per scene.')
               const item = duplicate(v.object)
               checkpoint()
               s.layers.push(item)
@@ -252,7 +252,7 @@ export async function studio(renderer: Awaited<ReturnType<typeof engine>>, initi
   el('redo').onclick = () => restore(redo, undo)
   input('title').onchange = () => {
     checkpoint()
-    p.title = input('title').value.trim() || 'Neue Folge'
+    p.title = input('title').value.trim() || 'New Episode'
     canvas.setAttribute('aria-label', p.title)
     input('title').value = p.title
     document.title = p.title + ' · Lumo'
@@ -329,7 +329,7 @@ export async function studio(renderer: Awaited<ReturnType<typeof engine>>, initi
     const asset = find(type, id ?? '')
     if (!asset) return
     const s = current().s
-    if (type !== 'sets' && s.layers.length >= 36) return notify('Maximal 36 Ebenen pro Szene.')
+    if (type !== 'sets' && s.layers.length >= 36) return notify('Maximum 36 layers per scene.')
     checkpoint()
     if (type === 'sets') {
       s.set = asset.id
@@ -387,7 +387,7 @@ export async function studio(renderer: Awaited<ReturnType<typeof engine>>, initi
     const scale = Math.max(reviewing ? 0 : 2.35, (el('rail').clientWidth - 6) / n)
     el('strip').style.width = n * scale + 6 + 'px'
     range.max = String(n - 1)
-    el('length').textContent = time(n) + ' · ' + p.scenes.length + ' Szenen'
+    el('length').textContent = time(n) + ' · ' + p.scenes.length + ' scenes'
     el('clips').innerHTML = p.scenes
       .map(
         (s, i) =>
@@ -406,7 +406,7 @@ export async function studio(renderer: Awaited<ReturnType<typeof engine>>, initi
           pad(i + 1) +
           ' · ' +
           (s.frames / FPS).toFixed(2).replace('.', ',') +
-          ' s' + (s.direction ? ' · Auftrag' : '') + '</small></span><em title="Dauer ziehen"></em></button>',
+          ' s' + (s.direction ? ' · Brief' : '') + '</small></span><em title="Drag duration"></em></button>',
       )
       .join('')
     if (active >= 0) {
@@ -480,7 +480,7 @@ export async function studio(renderer: Awaited<ReturnType<typeof engine>>, initi
   el('left').onclick = () => move(current().index, current().index - 1)
   el('right').onclick = () => move(current().index, current().index + 1)
   function insert(s: Shot) {
-    if (p.scenes.length >= 150) return notify('Maximal 150 Szenen.')
+    if (p.scenes.length >= 150) return notify('Maximum 150 scenes.')
     const i = current().index + 1
     checkpoint()
     p.scenes.splice(i, 0, s)
@@ -529,7 +529,7 @@ export async function studio(renderer: Awaited<ReturnType<typeof engine>>, initi
       .then((ok) => {
         if (ok) outline()
       })
-      .catch((e) => notify('Vorschau: ' + e))
+      .catch((e) => notify('Preview: ' + e))
   }
   const track = new Audio()
   track.preservesPitch = false
@@ -601,7 +601,7 @@ export async function studio(renderer: Awaited<ReturnType<typeof engine>>, initi
     syncTrack()
     if (stopped && picked()) inspect()
     cancelAnimationFrame(raf)
-    el('play').setAttribute('aria-label', 'Abspielen')
+    el('play').setAttribute('aria-label', 'Play')
     el('symbol').setAttribute('d', 'M6 4v16l13-8z')
     outline()
   }
@@ -856,7 +856,7 @@ export async function studio(renderer: Awaited<ReturnType<typeof engine>>, initi
       (!obj ? 'chosen' : '') +
       '">▣ <span>' +
       esc(s.name) +
-      '</span><small>Szene</small></button>' +
+      '</span><small>Scene</small></button>' +
       s.layers
         .slice()
         .reverse()
@@ -871,71 +871,71 @@ export async function studio(renderer: Awaited<ReturnType<typeof engine>>, initi
             '"><span>' +
             esc(l.name) +
             '</span><small>' +
-            (l.type === 'cast' ? 'Figur' : 'Objekt') +
+            (l.type === 'cast' ? 'Character' : 'Prop') +
             '</small></button>',
         )
         .join('')
     let content = ''
     if (!obj) {
       content =
-        field('name', 'Szenenname') +
+        field('name', 'Scene Name') +
         row(
-          '<label>Dauer in Sekunden<input type="number" min=".033" max="60" step="0.1" id="seconds" value="' +
+          '<label>Duration (s)<input type="number" min=".033" max="60" step="0.1" id="seconds" value="' +
             Number((s.frames / FPS).toFixed(3)) +
             '"></label>',
-          num('frames', 'Einzelbilder', 1, 1800),
+          num('frames', 'Frames', 1, 1800),
         ) +
-        '<label>Regienotiz<textarea data-field="note" maxlength="4000">' +
+        '<label>Director Note<textarea data-field="note" maxlength="4000">' +
         esc(s.note) +
         '</textarea></label>' +
-        '<label>Text im Bild<textarea maxlength="150" data-field="caption" placeholder="Optional">' +
+        '<label>On-screen Caption<textarea maxlength="150" data-field="caption" placeholder="Optional">' +
         esc(s.caption) +
         '</textarea></label>' +
-        '<h3>Kamera</h3>' +
+        '<h3>Camera</h3>' +
         row(
           num('zoom', 'Zoom Start', s.set === 'harbour' ? 0.85 : 1, 4, 0.01),
-          num('endZoom', 'Zoom Ende', s.set === 'harbour' ? 0.85 : 1, 4, 0.01),
+          num('endZoom', 'Zoom End', s.set === 'harbour' ? 0.85 : 1, 4, 0.01),
         ) +
         row(num('cx', 'Start X', 0, 540), num('cy', 'Start Y', 0, 960)) +
-        row(num('endX', 'Ziel X', 0, 540), num('endY', 'Ziel Y', 0, 960)) +
+        row(num('endX', 'End X', 0, 540), num('endY', 'End Y', 0, 960)) +
         row(
-          '<button id="wide">Totale</button>',
-          '<button id="push">Fahrt</button>',
-          '<button id="closeup">Nah</button>',
+          '<button id="wide">Wide</button>',
+          '<button id="push">Push</button>',
+          '<button id="closeup">Close-up</button>',
         ) +
-        '<h3>Kulisse</h3><p class="hint">' +
+        '<h3>Set</h3><p class="hint">' +
         esc(find('sets', s.set)!.name) +
         '</p>' +
         (s.set === 'harbour'
-          ? row(check('foreground', 'Lichterkette'), check('grain', 'Filmkorn')) +
-            row(check('boat', 'Boot'), check('birds', 'Vögel'))
+          ? row(check('foreground', 'String Lights'), check('grain', 'Film Grain')) +
+            row(check('boat', 'Boat'), check('birds', 'Birds'))
           : find('sets', s.set)?.front
-            ? check('foreground', 'Vordergrund anzeigen')
+            ? check('foreground', 'Show Foreground')
             : '')
     } else {
       const actor = obj.type === 'cast'
       content = panel!.html
       if (actor) {
         content +=
-          '<label>Geste aus „Die letzte Pommes“<select id="gesture"><option value="">Mimik und Gelenke übernehmen …</option>' +
+          '<label>Gesture from “The Last Fry”<select id="gesture"><option value="">Apply face & joints…</option>' +
           gestures.map(([name], i) => '<option value="' + i + '">' + name + '</option>').join('') +
           '</select></label>' +
-          row(select('mood', 'Mimik', moods), select('mouth', 'Mund', mouths)) +
-          row(select('view', 'Ansicht', views), select('pose', 'Pose', poses)) +
-          row(num('gaze', 'Blick X', -12, 12), num('gazeY', 'Blick Y', -12, 12)) +
-          row(check('autoBlink', 'Autom. Blinzeln'), check('blink', 'Augen zu')) +
+          row(select('mood', 'Mood', moods), select('mouth', 'Mouth', mouths)) +
+          row(select('view', 'View', views), select('pose', 'Pose', poses)) +
+          row(num('gaze', 'Gaze X', -12, 12), num('gazeY', 'Gaze Y', -12, 12)) +
+          row(check('autoBlink', 'Auto Blink'), check('blink', 'Eyes Closed')) +
           section(
             'joints',
-            'Gelenke & Körper',
-            row(num('head', 'Kopf °', -180, 180), num('lean', 'Oberkörper °', -180, 180)) +
-              row(num('sway', 'Kopf X', -100, 100), num('lift', 'Heben / Senken', -100, 100)) +
+            'Joints & Body',
+            row(num('head', 'Head °', -180, 180), num('lean', 'Torso °', -180, 180)) +
+              row(num('sway', 'Head X', -100, 100), num('lift', 'Lift', -100, 100)) +
               [
-                ['shoulder', 'Schulter'],
-                ['elbow', 'Ellenbogen'],
+                ['shoulder', 'Shoulder'],
+                ['elbow', 'Elbow'],
                 ['hand', 'Hand'],
-                ['hip', 'Hüfte'],
-                ['knee', 'Knie'],
-                ['ankle', 'Fuß'],
+                ['hip', 'Hip'],
+                ['knee', 'Knee'],
+                ['ankle', 'Ankle'],
               ]
                 .map(([key, title]) =>
                   row(
@@ -944,27 +944,27 @@ export async function studio(renderer: Awaited<ReturnType<typeof engine>>, initi
                   ),
                 )
                 .join('') +
-              select('armFront', 'Arm vor Objekten', {
+              select('armFront', 'Arm in front', {
                 none: 'Normal',
-                l: 'Links',
-                r: 'Rechts',
-                both: 'Beide',
+                l: 'Left',
+                r: 'Right',
+                both: 'Both',
               }),
           ) +
           section(
             'look',
-            'Figur & Stil',
+            'Character & Style',
             '<label><input id="castAll" type="checkbox" ' +
               (castAll ? 'checked' : '') +
-              '> In der ganzen Folge tauschen</label>' +
+              '> Swap across entire episode</label>' +
               select(
                 'asset',
-                'Figur austauschen',
+                'Swap Character',
                 Object.fromEntries(assets.filter((e) => e.type === 'cast').map((a) => [a.id, label(a)])),
               ) +
-              check('compact', 'Pommes-Proportionen') +
-              select('cadence', 'Bewegungsvorlagen', {
-                '30': 'Flüssig · 30 fps',
+              check('compact', 'Compact Proportions') +
+              select('cadence', 'Motion Presets', {
+                '30': 'Smooth · 30 fps',
                 '10': 'Cutout · 10 fps',
               }),
           )
@@ -974,60 +974,60 @@ export async function studio(renderer: Awaited<ReturnType<typeof engine>>, initi
         )
         if (parents.length)
           content +=
-            select('follow', 'Mitbewegen mit', {
-              '': 'Frei',
+            select('follow', 'Attach to', {
+              '': 'Free',
               ...Object.fromEntries(parents.map((o) => [o.id, o.name])),
             }) +
             (target.follow
               ? select(
                   'anchor',
-                  'Anker',
+                  'Anchor',
                   s.layers.find((o) => o.id === target.follow)?.type === 'cast'
                     ? {
-                        'hand-r': 'Rechte Hand',
-                        'hand-l': 'Linke Hand',
-                        head: 'Auf dem Kopf',
-                        center: 'Standpunkt',
+                        'hand-r': 'Right Hand',
+                        'hand-l': 'Left Hand',
+                        head: 'On Head',
+                        center: 'Origin',
                       }
-                    : { beak: 'Schnabel', center: 'Mitte' },
+                    : { beak: 'Beak', center: 'Center' },
                 )
               : '')
         if (obj.asset === 'gull')
           content +=
-            row(num('fold', 'Flügel anlegen %', 0, 100), num('feet', 'Füße %', 0, 100)) +
-            row(num('speedLines', 'Fluglinien %', 0, 100), check('blink', 'Augen zu'))
+            row(num('fold', 'Wing Fold %', 0, 100), num('feet', 'Feet %', 0, 100)) +
+            row(num('speedLines', 'Speed Lines %', 0, 100), check('blink', 'Eyes Closed'))
       }
       content +=
         row(
           select(
             'motion',
-            'Bewegung',
+            'Motion',
             actor
               ? motions
-              : { still: 'Still', jump: 'Hüpfen', shake: 'Zittern', turn: 'Drehen', pop: 'Auftauchen' },
+              : { still: 'Still', jump: 'Jump', shake: 'Shake', turn: 'Turn', pop: 'Pop In' },
           ),
-          num('size', 'Höhe', 0, 1100),
+          num('size', 'Height', 0, 1100),
         ) +
         row(
-          num('x', target.follow ? 'Versatz X' : 'Position X', -540, 1080),
-          num('y', target.follow ? 'Versatz Y' : 'Position Y', -960, 1920),
+          num('x', target.follow ? 'Offset X' : 'Position X', -540, 1080),
+          num('y', target.follow ? 'Offset Y' : 'Position Y', -960, 1920),
         ) +
-        row(num('dx', 'Weg X', -1080, 1080), num('dy', 'Weg Y', -1920, 1920)) +
-        row(num('rotation', 'Drehung °', -360, 360), check('flip', 'Spiegeln')) +
-        row(num('opacity', 'Deckkraft %', 0, 100), num('stretch', 'Streckung %', 0, 300)) +
-        field('name', 'Name der Ebene') +
+        row(num('dx', 'Travel X', -1080, 1080), num('dy', 'Travel Y', -1920, 1920)) +
+        row(num('rotation', 'Rotation °', -360, 360), check('flip', 'Flip')) +
+        row(num('opacity', 'Opacity %', 0, 100), num('stretch', 'Stretch %', 0, 300)) +
+        field('name', 'Layer Name') +
         (extras.some((e) => e.id === obj.asset)
           ? ''
-          : '<h3>Farben</h3><div class="swatches"></div>' +
+          : '<h3>Colors</h3><div class="swatches"></div>' +
             row(
-              '<button id="resetColors">Original</button>',
-              '<button id="applyStyle">Für alle Szenen</button>',
+              '<button id="resetColors">Reset</button>',
+              '<button id="applyStyle">Apply to all scenes</button>',
             )) +
-        '<h3>Ebene</h3>' +
+        '<h3>Layer</h3>' +
         row(
-          '<button id="down">Zurück</button>',
-          '<button id="up">Vor</button>',
-          '<button id="deleteLayer">Entfernen</button>',
+          '<button id="down">Send Back</button>',
+          '<button id="up">Bring Forward</button>',
+          '<button id="deleteLayer">Remove</button>',
         )
     }
     box.innerHTML = '<div class="stack">' + layerList + '</div><hr>' + content
@@ -1138,7 +1138,7 @@ export async function studio(renderer: Awaited<ReturnType<typeof engine>>, initi
           const source = pilot().scenes[shot]
           keys.reset()
           adjust(() => transferActing(source, source.layers[i], s, obj))
-          notify(name + ' übernommen · Rückgängig mit ⌘Z')
+          notify(name + ' applied · Undo with ⌘Z')
         }
       }
       const i = s.layers.indexOf(obj)
@@ -1180,7 +1180,7 @@ export async function studio(renderer: Awaited<ReturnType<typeof engine>>, initi
         adjust(() => {
           for (const scene of p.scenes)
             for (const l of scene.layers) if (l.asset === obj.asset) l.colors = { ...obj.colors }
-          notify('Farben für ' + obj.name + ' in der Folge übernommen')
+          notify('Colors applied to ' + obj.name + ' across the episode')
         })
     }
   }

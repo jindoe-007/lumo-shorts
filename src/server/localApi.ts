@@ -21,7 +21,7 @@ async function readJsonBody(req: IncomingMessage, maxBytes = 3_000_000): Promise
   req.setEncoding("utf8");
   for await (const chunk of req) {
     text += chunk;
-    if (text.length > maxBytes) throw Object.assign(new Error("Anfrage zu groß."), { statusCode: 413 });
+    if (text.length > maxBytes) throw Object.assign(new Error("Request too large."), { statusCode: 413 });
   }
   return text;
 }
@@ -83,7 +83,7 @@ function listProjects(projectsDir: string) {
 
 function startRenderJob(root: string, outputDir: string, rawEpisodeJson: string): { job: string } {
   if ([...jobs.values()].some((j) => j.state === "running")) {
-    throw Object.assign(new Error("Es läuft bereits ein Export."), { statusCode: 409 });
+    throw Object.assign(new Error("An export is already running."), { statusCode: 409 });
   }
   mkdirSync(outputDir, { recursive: true });
   const job = randomUUID();
@@ -108,7 +108,7 @@ function startRenderJob(root: string, outputDir: string, rawEpisodeJson: string)
   });
   child.on("close", (code) => {
     status.state = code === 0 ? "done" : "failed";
-    if (code) status.error = log || "Fehler beim Rendern.";
+    if (code) status.error = log || "Render failed.";
     else status.progress = 100;
   });
   return { job };
@@ -124,7 +124,7 @@ function configureApi(server: ViteDevServer | PreviewServer) {
   // 1) New Lumo Shorts Studio API (/api/*)
   server.middlewares.use("/api", async (req, res, next) => {
     if (!req.url) return next();
-    if (!isTrustedLocal(req)) return sendJson(res, { error: "Nur lokal verfügbar." }, 403);
+    if (!isTrustedLocal(req)) return sendJson(res, { error: "Local access only." }, 403);
 
     try {
       const url = new URL(req.url, "http://localhost");
@@ -142,7 +142,7 @@ function configureApi(server: ViteDevServer | PreviewServer) {
           res.end(readFileSync(svgPath, "utf8"));
           return;
         }
-        return sendJson(res, { error: "Figur nicht gefunden." }, 404);
+        return sendJson(res, { error: "Character not found." }, 404);
       }
 
       // GET /api/characters
@@ -192,7 +192,7 @@ function configureApi(server: ViteDevServer | PreviewServer) {
       const getProjMatch = /^\/projects\/([a-zA-Z0-9_-]{1,70})$/.exec(pathname);
       if (req.method === "GET" && getProjMatch) {
         const file = projectPath(getProjMatch[1]);
-        if (!existsSync(file)) return sendJson(res, { error: "Projekt nicht gefunden." }, 404);
+        if (!existsSync(file)) return sendJson(res, { error: "Project not found." }, 404);
         return sendJson(res, JSON.parse(readFileSync(file, "utf8")));
       }
 
@@ -201,7 +201,7 @@ function configureApi(server: ViteDevServer | PreviewServer) {
         const text = await readJsonBody(req);
         const p = JSON.parse(text) as { id?: string; version?: number; title?: string; scenes?: unknown[] };
         if (!p.id || !VALID_ID.test(p.id) || p.version !== 2 || !p.title || !Array.isArray(p.scenes) || !p.scenes.length || p.scenes.length > 150) {
-          return sendJson(res, { error: "Ungültiges Projekt." }, 400);
+          return sendJson(res, { error: "Invalid project." }, 400);
         }
         mkdirSync(projectsDir, { recursive: true });
         const target = projectPath(p.id);
@@ -223,22 +223,22 @@ function configureApi(server: ViteDevServer | PreviewServer) {
         return sendJson(res, { ok: true });
       }
 
-      return sendJson(res, { error: "Nicht gefunden." }, 404);
+      return sendJson(res, { error: "Not found." }, 404);
     } catch (e: unknown) {
       const err = e as Error & { statusCode?: number };
-      return sendJson(res, { error: err.message || "Serverfehler" }, err.statusCode || 400);
+      return sendJson(res, { error: err.message || "Server error" }, err.statusCode || 400);
     }
   });
 
   // 2) V2 Editor API (/studio-api/*) for full compatibility with src/engine/studio.ts
   server.middlewares.use("/studio-api", async (req, res, next) => {
     if (!req.url) return next();
-    if (!isTrustedLocal(req)) return sendJson(res, { error: "Nur lokal verfügbar." }, 403);
+    if (!isTrustedLocal(req)) return sendJson(res, { error: "Local access only." }, 403);
 
     try {
       const url = new URL(req.url, "http://localhost");
       const id = url.searchParams.get("id") || "";
-      if (id && !VALID_ID.test(id)) return sendJson(res, { error: "Ungültige ID" }, 400);
+      if (id && !VALID_ID.test(id)) return sendJson(res, { error: "Invalid ID" }, 400);
 
       if (req.method === "GET") {
         if (url.pathname === "/projects") {
@@ -280,7 +280,7 @@ function configureApi(server: ViteDevServer | PreviewServer) {
 
         const p = JSON.parse(text) as { id?: string; version?: number; title?: string; scenes?: unknown[] };
         if (p.id !== id || p.version !== 2 || !p.title || !Array.isArray(p.scenes) || !p.scenes.length || p.scenes.length > 150) {
-          return sendJson(res, { error: "Ungültiges Projekt." }, 400);
+          return sendJson(res, { error: "Invalid project." }, 400);
         }
         if (url.pathname === "/brief") {
           const dir = resolve(outputDir, "briefs");
@@ -300,10 +300,10 @@ function configureApi(server: ViteDevServer | PreviewServer) {
         }
       }
 
-      return sendJson(res, { error: "Nicht gefunden." }, 404);
+      return sendJson(res, { error: "Not found." }, 404);
     } catch (e: unknown) {
       const err = e as Error & { statusCode?: number };
-      return sendJson(res, { error: err.message || "Fehler" }, err.statusCode || 400);
+      return sendJson(res, { error: err.message || "Error" }, err.statusCode || 400);
     }
   });
 }

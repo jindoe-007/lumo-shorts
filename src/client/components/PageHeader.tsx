@@ -28,7 +28,7 @@ export function ThemeToggle() {
     }
   }
 
-  const label = dark ? "Helles Design aktivieren" : "Dunkles Design aktivieren";
+  const label = dark ? "Switch to light mode" : "Switch to dark mode";
   const Icon = dark ? Sun : Moon;
   return (
     <button
@@ -60,7 +60,7 @@ export function PageHeader({
         <a
           href="/"
           className="page-brand"
-          aria-label="Lumo Shorts Startseite"
+          aria-label="Lumo Shorts home"
           onClick={(e) => {
             if (onNavigate && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
               e.preventDefault();

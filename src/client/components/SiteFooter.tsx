@@ -3,10 +3,10 @@ import { LumoMark } from "./LumoMark";
 export type LegalPageName = "imprint" | "privacy" | "terms" | "contact";
 
 const legalItems: Array<{ page: LegalPageName; href: string; label: string }> = [
-  { page: "imprint", href: "/imprint", label: "Impressum" },
-  { page: "privacy", href: "/privacy", label: "Datenschutz" },
-  { page: "terms", href: "/terms", label: "Nutzungsbedingungen" },
-  { page: "contact", href: "/contact", label: "Kontakt" },
+  { page: "imprint", href: "/imprint", label: "Legal Notice" },
+  { page: "privacy", href: "/privacy", label: "Privacy" },
+  { page: "terms", href: "/terms", label: "Terms" },
+  { page: "contact", href: "/contact", label: "Contact" },
 ];
 
 export function SiteFooter({
@@ -36,7 +36,7 @@ export function SiteFooter({
         </a>
         <span className="text-xs text-ink-muted">MIT License · Open Source · GitHub</span>
       </div>
-      <nav className="lumo-legal-links" aria-label="Rechtliches">
+      <nav className="lumo-legal-links" aria-label="Legal">
         {legalItems.map((item) => (
           <a
             key={item.page}

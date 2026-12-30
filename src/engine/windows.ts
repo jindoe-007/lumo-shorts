@@ -15,7 +15,7 @@ export function dialogs(current: () => Episode, open: (p: Episode) => void, paus
     modal.innerHTML =
       '<div class="bar"><h2>' +
       title +
-      '</h2><button id="dismiss" aria-label="Schließen">×</button></div>' +
+      '</h2><button id="dismiss" aria-label="Close">×</button></div>' +
       html
     el('dismiss').onclick = () => modal.close()
     if (!modal.open) modal.showModal()
@@ -29,15 +29,15 @@ export function dialogs(current: () => Episode, open: (p: Episode) => void, paus
   }
   function create() {
     dialog(
-      'Neue Folge',
-      '<label>Titel<input id="newTitle" maxlength="100" placeholder="Titel der Folge"></label><label>Szenen aus Text<textarea rows="7" id="script" placeholder="Eine Zeile pro Szene"></textarea></label><p class="hint">Optional mit Trennstrichen ergänzen. Reihenfolge je Zeile<br>Handlung | Bildtext | Kulissen-ID | Figuren oder Objekte | Sekunden</p><p class="hint">Ohne Text entsteht eine leere Szene. Der lokale Import liest die Felder wörtlich. Für freie Ideen schreibe ich im Chat das Drehbuch.</p><div class="row"><button id="example">Beispiel einsetzen</button><button class="accent" id="create">Folge anlegen</button></div><p id="msg"></p>',
+      'New Episode',
+      '<label>Title<input id="newTitle" maxlength="100" placeholder="Episode title"></label><label>Scenes from text<textarea rows="7" id="script" placeholder="One line per scene"></textarea></label><p class="hint">Optional pipe-separated fields per line:<br>Action | Caption | Set ID | Characters or Props | Seconds</p><p class="hint">Leave blank for a single empty scene. The local importer parses fields literally.</p><div class="row"><button id="example">Insert Example</button><button class="accent" id="create">Create Episode</button></div><p id="msg"></p>',
     )
     el('example').onclick = () => {
-      input('newTitle').value = 'Die Kaffeepause'
+      input('newTitle').value = 'The Coffee Break'
       input('script').value = [
-        'Die Ansage | Wir sparen ab heute Zeit. | newsStudio | June | 2.5',
-        'Das Team wartet | Wer hat den Kaffee? | livingroom | Grant, June | 3',
-        'Die Antwort | Die Pause macht jetzt die Maschine. | kitchenTable | Grant, coffeeMug | 3',
+        'The Announcement | We save time starting today. | newsStudio | June | 2.5',
+        'The Team Waits | Who made the coffee? | livingroom | Grant, June | 3',
+        'The Punchline | The machine takes the break now. | kitchenTable | Grant, coffeeMug | 3',
       ].join('\n')
     }
     el('create').onclick = () => {
@@ -50,15 +50,15 @@ export function dialogs(current: () => Episode, open: (p: Episode) => void, paus
   }
   async function projects() {
     dialog(
-      'Projekte',
-      '<div class="row"><button id="new" class="accent">＋ Neue Folge</button><button id="clone">Kopie anlegen</button></div><div class="row"><button id="backup">JSON sichern</button><button id="import">JSON öffnen</button></div><input hidden type="file" id="file" accept=".json"><hr><h3>Gespeicherte Folgen</h3><div id="shelf"></div><hr><button id="original">Die letzte Pommes · Editierbare Kopie</button><p class="hint" style="margin-top:12px">Speichern schreibt die Folge in den lokalen Projektordner. Beim Wechsel wird der aktuelle Entwurf ersetzt. Mit Rückgängig kommst du zurück.</p><p id="msg"></p>',
+      'Projects',
+      '<div class="row"><button id="new" class="accent">+ New Episode</button><button id="clone">Duplicate</button></div><div class="row"><button id="backup">Save JSON</button><button id="import">Open JSON</button></div><input hidden type="file" id="file" accept=".json"><hr><h3>Saved Episodes</h3><div id="shelf"></div><hr><button id="original">The Last Fry · Editable Copy</button><p class="hint" style="margin-top:12px">Saving writes the episode to the local projects folder. Switching replaces your current draft — use Undo to return.</p><p id="msg"></p>',
     )
     el('new').onclick = create
     el('clone').onclick = () =>
       load({
         ...structuredClone(current()),
         id: uid(),
-        title: current().title.slice(0, 90) + ' · Kopie',
+        title: current().title.slice(0, 90) + ' · Copy',
       })
     el('original').onclick = () => load({ ...pilot(), id: uid() })
     el('backup').onclick = () => download(current().title, current())
@@ -75,7 +75,7 @@ export function dialogs(current: () => Episode, open: (p: Episode) => void, paus
     const shelf = el('shelf')
     try {
       const list = await api('projects')
-      if (!list.length) shelf.innerHTML = '<p class="hint">Noch keine gespeicherten Folgen</p>'
+      if (!list.length) shelf.innerHTML = '<p class="hint">No saved episodes yet</p>'
       for (const { id, title, count } of list) {
         const row = document.createElement('div')
         row.className = 'row'
@@ -84,7 +84,7 @@ export function dialogs(current: () => Episode, open: (p: Episode) => void, paus
           esc(title) +
           ' · ' +
           count +
-          '</button><button class="mini">Archivieren</button>'
+          '</button><button class="mini">Archive</button>'
         row.querySelector('button')!.onclick = async () => {
           try {
             load(await api('open?id=' + encodeURIComponent(id)))
@@ -118,25 +118,25 @@ export function dialogs(current: () => Episode, open: (p: Episode) => void, paus
       : job
         ? '<p style="margin-top:20px"><a class="button" download href="/studio-api/movie?id=' +
           job +
-          '">Letzten Export laden</a></p>'
+          '">Download Last Export</a></p>'
         : ''
   }
   function produce() {
     const p = current()
     const issues = review(p)
     dialog(
-      'Produktion',
+      'Export',
       '<p><b>' +
         esc(p.title) +
         '</b><br>' +
         p.scenes.length +
-        ' Szenen · ' +
+        ' scenes · ' +
         (total(p) / FPS).toFixed(2) +
-        ' s · 1080 × 1920 · 30 fps · ' + (p.scenes.some(s => s.sound) ? 'mit Ton' : 'stumm') + '</p><h3>Bildprüfung</h3>' +
+        ' s · 1080 × 1920 · 30 fps · ' + (p.scenes.some(s => s.sound) ? 'with audio' : 'silent') + '</p><h3>Visual Check</h3>' +
         (issues.length
           ? '<ul>' + issues.map((i) => '<li>' + esc(i) + '</li>').join('') + '</ul>'
-          : '<p>Keine Hinweise zu Bildrand, Lesedauer oder leeren Szenen.</p>') +
-        '<p class="hint">Der Export verwendet den aktuellen Schnitt. Du kannst währenddessen weiterarbeiten.</p><button id="render" class="accent">MP4 rendern</button><div id="job"></div><p id="msg"></p>',
+          : '<p>No framing, reading-time, or empty-scene warnings.</p>') +
+        '<p class="hint">Exports the current cut locally. You can keep editing while rendering.</p><button id="render" class="accent">Render MP4</button><div id="job"></div><p id="msg"></p>',
     )
     const button = el('render') as HTMLButtonElement
     update()
@@ -158,7 +158,7 @@ export function dialogs(current: () => Episode, open: (p: Episode) => void, paus
         running = false
         exports.set(p.id, job)
         update()
-        notify('MP4 ist bereit. Unter Exportieren herunterladen.')
+        notify('MP4 is ready. Download it under Export.')
       } catch (e) {
         running = false
         if (el('job')) {

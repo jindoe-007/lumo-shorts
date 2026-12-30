@@ -1,60 +1,60 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#101010" />
-    <title>Die letzte Pommes · Lumo Shorts V2</title>
+    <title>The Last Fry · Lumo Shorts Studio</title>
     <link rel="icon" href="./lumo-mark.svg" />
   </head>
   <body>
     <header>
     <div class="brand">
-        <a href="/studio" class="brand-link" title="Zurück zum Lumo Shorts Studio" style="display:inline-flex;align-items:center;gap:9px;color:inherit;text-decoration:none">
+        <a href="/studio" class="brand-link" title="Back to Lumo Shorts Studio" style="display:inline-flex;align-items:center;gap:9px;color:inherit;text-decoration:none">
           <svg viewBox="0 0 32 32" width="25" height="25" aria-hidden="true"><path fill="currentColor" d="M16 16 30.5009 22.7619A16 16 0 1 1 30.5009 9.2381Z"/></svg>
           Lumo <small>Shorts</small>
         </a>
       </div>
-      <button id="projects">Projekte <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
-      <input id="title" maxlength="100" aria-label="Titel der Folge" />
+      <button id="projects">Projects <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      <input id="title" maxlength="100" aria-label="Episode title" />
       <span id="status"></span>
-      <button id="undo" title="Rückgängig (⌘Z)" aria-label="Rückgängig"><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 6 6v3"/></svg></button>
-      <button id="redo" title="Wiederholen (⌘⇧Z)" aria-label="Wiederholen"><svg viewBox="0 0 24 24"><path d="m15 5 5 5-5 5m5-5H10a6 6 0 0 0-6 6v3"/></svg></button>
+      <button id="undo" title="Undo (⌘Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 6 6v3"/></svg></button>
+      <button id="redo" title="Redo (⌘⇧Z)" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m15 5 5 5-5 5m5-5H10a6 6 0 0 0-6 6v3"/></svg></button>
       <button id="mode"><svg viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg><span id="modeLabel">Details</span></button>
-      <button id="voices" title="Stimmen" aria-label="Stimmen"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0m-7 7v5"/></svg></button>
-      <button id="save">Speichern</button>
+      <button id="voices" title="Voices" aria-label="Voices"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0m-7 7v5"/></svg></button>
+      <button id="save">Save</button>
       <button id="produce" class="accent">Export <svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg></button>
     </header>
     <main>
-      <aside id="story"><div class="heading"><h2>Szenen</h2><small id="runtime"></small></div>
+      <aside id="story"><div class="heading"><h2>Scenes</h2><small id="runtime"></small></div>
         <div id="board"></div>
-        <div id="organize"><button id="earlier" aria-label="Szene nach oben">↑</button><button id="later" aria-label="Szene nach unten">↓</button><button id="variant">Duplizieren</button></div>
+        <div id="organize"><button id="earlier" aria-label="Move scene up">↑</button><button id="later" aria-label="Move scene down">↓</button><button id="variant">Duplicate</button></div>
       </aside>
       <aside class="library">
         <div class="heading">
-          <h2>Bibliothek</h2>
+          <h2>Library</h2>
           <small id="assetCount"></small>
         </div>
         <div class="tabs">
-          <button data-type="cast">Figuren</button><button data-type="sets">Kulissen</button
-          ><button data-type="props">Objekte</button>
+          <button data-type="cast">Characters</button><button data-type="sets">Sets</button
+          ><button data-type="props">Props</button>
         </div>
         <input
           type="search"
           id="search"
-          placeholder="Bibliothek durchsuchen"
-          aria-label="Bibliothek durchsuchen"
+          placeholder="Search library"
+          aria-label="Search library"
         />
         <div id="grid"></div>
-        <button id="templates">Meine Vorlagen</button>
+        <button id="templates">My Templates</button>
       </aside>
       <section class="desk">
         <div id="monitor">
           <div id="screen">
             <div id="outline" hidden></div>
-            <canvas id="film" width="1080" height="1920" aria-label="Die letzte Pommes"></canvas>
+            <canvas id="film" width="1080" height="1920" aria-label="The Last Fry"></canvas>
           </div>
-          <button id="full" aria-label="Vollbild" title="Vollbild">
+          <button id="full" aria-label="Fullscreen" title="Fullscreen">
             <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></svg>
           </button>
         </div>
@@ -62,24 +62,24 @@
           <div class="transport">
             <output id="clock">00:00:00</output>
             <div class="buttons">
-              <button id="before" aria-label="Vorheriges Bild" title="Vorheriges Bild (←)">
+              <button id="before" aria-label="Previous frame" title="Previous frame (←)">
                 <svg viewBox="0 0 24 24"><path d="M5 5v14m14-14L9 12l10 7z" /></svg>
               </button>
-              <button id="play" aria-label="Abspielen" title="Abspielen / Pause (Leertaste)">
+              <button id="play" aria-label="Play" title="Play / Pause (Space)">
                 <svg viewBox="0 0 24 24"><path id="symbol" fill="currentColor" d="M6 4v16l13-8z" /></svg>
               </button>
-              <button id="after" aria-label="Nächstes Bild" title="Nächstes Bild (→)">
+              <button id="after" aria-label="Next frame" title="Next frame (→)">
                 <svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7z" /></svg>
               </button>
             </div>
             <div class="extras">
-              <select id="rate" aria-label="Geschwindigkeit">
-                <option value=".25">0,25×</option>
-                <option value=".5">0,5×</option>
+              <select id="rate" aria-label="Speed">
+                <option value=".25">0.25×</option>
+                <option value=".5">0.5×</option>
                 <option value="1" selected>1×</option>
-                <option value="1.5">1,5×</option>
+                <option value="1.5">1.5×</option>
               </select>
-              <button id="loop" aria-label="Wiederholen" aria-pressed="false" title="Wiederholen">
+              <button id="loop" aria-label="Loop" aria-pressed="false" title="Loop">
                 <svg viewBox="0 0 24 24">
                   <path d="M16 3l3 3-3 3M5 12V9q0-3 3-3h11M8 21l-3-3 3-3m11-3v3q0 3-3 3H5" />
                 </svg>
@@ -91,7 +91,7 @@
       <aside id="quick"></aside>
       <aside class="inspector">
         <div class="heading">
-          <h2>Regie</h2>
+          <h2>Director</h2>
           <small id="count"></small>
         </div>
         <div id="fields"></div>
@@ -99,15 +99,15 @@
     </main>
     <section class="timeline">
       <div class="tools">
-        <strong>Timeline</strong><small id="length"></small> <button id="add">＋ Szene</button
-        ><button id="copy">Duplizieren</button> <button id="split">Teilen</button
-        ><button id="left" title="Szene nach links">←</button
-        ><button id="right" title="Szene nach rechts">→</button>
-        <button id="remove">Entfernen</button>
+        <strong>Timeline</strong><small id="length"></small> <button id="add">+ Scene</button
+        ><button id="copy">Duplicate</button> <button id="split">Split</button
+        ><button id="left" title="Move scene left">←</button
+        ><button id="right" title="Move scene right">→</button>
+        <button id="remove">Remove</button>
       </div>
       <div id="rail">
         <div id="strip">
-          <input id="scrub" type="range" min="0" value="0" aria-label="Bildposition" />
+          <input id="scrub" type="range" min="0" value="0" aria-label="Frame position" />
           <div id="clips"></div>
           <div id="needle"></div>
         </div>

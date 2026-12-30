@@ -143,8 +143,8 @@ Format: `Action | Caption | Set ID | Characters / Props | Duration (s)`
 lumo-shorts/
 ├── docs/images/              # README showcase screenshots
 ├── projects/                 # Starter episode JSON files (version: 2)
-│   ├── pommes.json           # "Die letzte Pommes" (9-scene slapstick pilot)
-│   ├── meeting.json          # "Nur ein Klick" (7-scene studio short)
+│   ├── pommes.json           # "The Last Fry" (9-scene slapstick pilot)
+│   ├── meeting.json          # "Just One Click" (7-scene studio short)
 │   ├── frequent-walker.json
 │   └── frequent-walker-cutout.json
 ├── public/
@@ -152,7 +152,7 @@ lumo-shorts/
 │   │   ├── cast/             # 10 original 4-view Paper-Cutout SVG rigs
 │   │   ├── sets/             # 32 9:16 scene backdrops
 │   │   └── props/            # 45 SVG props
-│   └── die-letzte-pommes.mp4 # Rendered hero demo video
+│   └── die-letzte-pommes.mp4 # Rendered hero sample short
 ├── scripts/
 │   ├── render.mjs            # Headless Chromium + FFmpeg MP4 exporter
 │   └── voice-*.sh / *.mjs    # Optional local voice lab helpers

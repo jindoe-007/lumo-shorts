@@ -30,12 +30,12 @@ export function StudioLayout({
           actions ?? (
             <a href="/studio/characters/new" onClick={go("/studio/characters/new")} className="lumo-btn lumo-btn-solid">
               <Plus size={15} aria-hidden="true" />
-              <span>Neue Figur</span>
+              <span>New Character</span>
             </a>
           )
         }
       >
-        <nav className="studio-tabs" aria-label="Studio Bereiche">
+        <nav className="studio-tabs" aria-label="Studio sections">
           <a
             href="/studio"
             onClick={go("/studio")}
@@ -52,7 +52,7 @@ export function StudioLayout({
             aria-current={activeSection === "characters" ? "page" : undefined}
           >
             <Users size={14} aria-hidden="true" />
-            <span>Figuren</span>
+            <span>Characters</span>
           </a>
         </nav>
       </PageHeader>

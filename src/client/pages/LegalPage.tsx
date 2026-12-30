@@ -4,17 +4,17 @@ import { PageHeader } from "../components/PageHeader";
 import { SiteFooter, type LegalPageName } from "../components/SiteFooter";
 
 const TITLES: Record<LegalPageName, string> = {
-  imprint: "Impressum",
-  privacy: "Datenschutz",
-  terms: "Nutzungsbedingungen",
-  contact: "Kontakt",
+  imprint: "Legal Notice",
+  privacy: "Privacy Policy",
+  terms: "Terms of Use",
+  contact: "Contact",
 };
 
 const NAV: Array<{ page: LegalPageName; href: string; label: string }> = [
-  { page: "imprint", href: "/imprint", label: "Impressum" },
-  { page: "privacy", href: "/privacy", label: "Datenschutz" },
-  { page: "terms", href: "/terms", label: "Nutzungsbedingungen" },
-  { page: "contact", href: "/contact", label: "Kontakt" },
+  { page: "imprint", href: "/imprint", label: "Legal Notice" },
+  { page: "privacy", href: "/privacy", label: "Privacy" },
+  { page: "terms", href: "/terms", label: "Terms" },
+  { page: "contact", href: "/contact", label: "Contact" },
 ];
 
 export function LegalPage({
@@ -43,12 +43,12 @@ export function LegalPage({
         onNavigate={onNavigate}
         actions={
           <a href="/studio" onClick={go("/studio")} className="lumo-btn lumo-btn-solid">
-            <span>Studio öffnen</span>
+            <span>Open Studio</span>
             <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         }
       >
-        <nav className="landing-nav" aria-label="Rechtliches">
+        <nav className="landing-nav" aria-label="Legal">
           {NAV.map((item) => (
             <a
               key={item.page}
@@ -66,27 +66,27 @@ export function LegalPage({
         <header className="grid gap-2 border-b border-line pb-6">
           <span className="landing-eyebrow">Lumo Shorts · Open Source (MIT)</span>
           <h1>{title}</h1>
-          <p className="text-xs text-ink-muted">Stand: Dezember 2026</p>
+          <p className="text-xs text-ink-muted">Updated: December 2026</p>
         </header>
 
         {page === "imprint" && (
           <>
             <section>
-              <h2>Projekt &amp; Lizenz</h2>
+              <h2>Project &amp; License</h2>
               <p>
-                Lumo Shorts ist ein Open-Source-Projekt unter der MIT-Lizenz. Wenn du diese App öffentlich hostest,
-                ersetze diesen Platzhalter durch deine eigenen Anbieterangaben.
+                Lumo Shorts is an open-source project released under the MIT License. If you host this application
+                publicly, replace this placeholder with your own operator details.
               </p>
             </section>
             <section>
-              <h2>Quellcode &amp; Kontakt</h2>
+              <h2>Source &amp; Contact</h2>
               <p>
                 GitHub:{" "}
                 <a href="https://github.com/jindoe-007" target="_blank" rel="noreferrer" className="text-ink underline">
                   github.com/jindoe-007
                 </a>
                 <br />
-                E-Mail:{" "}
+                Email:{" "}
                 <a href="mailto:hi@jindoe.com" className="text-ink underline">
                   hi@jindoe.com
                 </a>
@@ -98,16 +98,16 @@ export function LegalPage({
         {page === "privacy" && (
           <>
             <section>
-              <h2>Lokale Ausführung</h2>
+              <h2>Local Execution</h2>
               <p>
-                Lumo Shorts läuft vollständig lokal auf deinem Rechner. Figuren, Episodenprojekte und exportierte
-                MP4-Dateien werden ausschließlich lokal gespeichert und nicht an externe Server übertragen.
+                Lumo Shorts runs completely locally on your machine. Custom characters, episode projects, and exported
+                MP4 files are stored exclusively on your device and are not sent to external servers.
               </p>
             </section>
             <section>
-              <h2>Anpassung für Self-Hosting</h2>
+              <h2>Self-Hosting Notice</h2>
               <p>
-                Beim öffentlichen Betrieb musst du diese Datenschutzerklärung an dein eigenes Hosting-Setup anpassen.
+                If you deploy this project publicly, update this privacy policy to match your hosting setup.
               </p>
             </section>
           </>
@@ -116,17 +116,16 @@ export function LegalPage({
         {page === "terms" && (
           <>
             <section>
-              <h2>1. MIT-Lizenz</h2>
+              <h2>1. MIT License</h2>
               <p>
-                Der Quellcode von Lumo Shorts steht unter der MIT-Lizenz. Du kannst das Projekt frei nutzen, anpassen,
-                erweitern und selbst betreiben.
+                The Lumo Shorts source code is licensed under the MIT License. You are free to use, modify, extend,
+                and self-host this project.
               </p>
             </section>
             <section>
-              <h2>2. Rechte an deinen Inhalten</h2>
+              <h2>2. Your Content</h2>
               <p>
-                Alle Rechte an deinen erstellten Figuren, Drehbüchern, Projekten und exportierten Videos verbleiben
-                vollständig bei dir.
+                You retain all rights to the characters, scripts, project files, and exported videos you create.
               </p>
             </section>
           </>
@@ -134,13 +133,13 @@ export function LegalPage({
 
         {page === "contact" && (
           <section>
-            <h2>Direkter Kontakt</h2>
+            <h2>Get in Touch</h2>
             <p>
-              Issues, Ideen und Beiträge gerne über GitHub (
+              Issues, ideas, and contributions are welcome on GitHub (
               <a href="https://github.com/jindoe-007" target="_blank" rel="noreferrer" className="text-ink underline">
                 github.com/jindoe-007
               </a>
-              ) oder per E-Mail an{" "}
+              ) or via email at{" "}
               <a href="mailto:hi@jindoe.com" className="text-ink underline">
                 hi@jindoe.com
               </a>

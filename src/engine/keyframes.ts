@@ -36,7 +36,7 @@ export function keyEditor() {
     const html =
       '<section class="keys"><div class="keytitle"><b>Keyframes · ' +
       keys.length +
-      '</b><span>Bild ' +
+      '</b><span>Frame ' +
       (local + 1) +
       ' / ' +
       s.frames +
@@ -47,32 +47,32 @@ export function keyEditor() {
       (s.frames - 1) +
       '" step="1" value="' +
       local +
-      '" aria-label="Bild der Szene"></div>' +
-      '<div class="row"><button id="prevKey" title="Vorheriger Keyframe"' +
+      '" aria-label="Scene frame"></div>' +
+      '<div class="row"><button id="prevKey" title="Previous keyframe"' +
       disabled(prev) +
       ' >‹</button><button id="putKey" class="keyAccent">' +
-      (current ? '◆ Pose sichern' : '◇ Keyframe +') +
-      '</button><button id="nextKey" title="Nächster Keyframe"' +
+      (current ? '◆ Update Pose' : '◇ Keyframe +') +
+      '</button><button id="nextKey" title="Next keyframe"' +
       disabled(next) +
       '>›</button></div>' +
       '<div class="row"><button id="record" aria-pressed="' +
       recording(l) +
       '">' +
-      (recording(l) ? '● Einzelbild' : 'Ganze Szene') +
-      '</button><button id="copyPose">Kopieren</button><button id="pastePose"' +
+      (recording(l) ? '● Single Frame' : 'Whole Scene') +
+      '</button><button id="copyPose">Copy</button><button id="pastePose"' +
       disabled(clipboard) +
-      '>Einfügen</button></div>' +
+      '>Paste</button></div>' +
       (current
-        ? '<div class="row"><label>Bild<input id="keyTime" type="number" min="1" max="' +
+        ? '<div class="row"><label>Frame<input id="keyTime" type="number" min="1" max="' +
           s.frames +
           '" value="' +
           (local + 1) +
-          '"></label><label>Verlauf<select id="ease"><option value="smooth">Sanft</option><option value="linear">Linear</option><option value="hold">Halten</option></select></label><button id="dropKey" aria-label="Keyframe löschen" title="Keyframe löschen">×</button></div>'
+          '"></label><label>Easing<select id="ease"><option value="smooth">Smooth</option><option value="linear">Linear</option><option value="hold">Hold</option></select></label><button id="dropKey" aria-label="Delete keyframe" title="Delete keyframe">×</button></div>'
         : '') +
       '<p class="hint">' +
       (recording(l)
-        ? 'Ziehen und Posen ändern setzt hier einen Keyframe.'
-        : 'Änderungen an der Pose gelten für die ganze Szene.') +
+        ? 'Dragging or adjusting poses creates a keyframe here.'
+        : 'Pose changes apply across the entire scene.') +
       '</p></section>'
     function bind(adjust: Change, jump: (n: number) => void, repaint: () => void) {
       el('record').onclick = () => {

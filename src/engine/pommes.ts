@@ -3,14 +3,14 @@ import { defaults, type Key, type Values } from './animation'
 import type { Entry, Shot, Layer } from './project'
 
 export const extras: Entry[] = Object.entries({
-  harbour: 'Abendhafen',
-  post: 'Holzpoller',
-  carton: 'Pommes-Tüte',
-  fry: 'Letzte Pommes',
-  spark: 'Funkeln',
-  gull: 'Möwe',
-  shade: 'Flugschatten',
-  heart: 'Herz',
+  harbour: 'Evening Harbor',
+  post: 'Wooden Bollard',
+  carton: 'Fry Carton',
+  fry: 'Last Fry',
+  spark: 'Sparkle',
+  gull: 'Seagull',
+  shade: 'Flight Shadow',
+  heart: 'Heart',
 }).map(([id, name]) => ({
   id,
   name,

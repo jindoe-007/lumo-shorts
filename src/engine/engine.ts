@@ -24,12 +24,12 @@ async function source(e: Entry) {
     files.set(
       path,
       fetch(path).then((r) => {
-        if (!r.ok) throw Error('Fehlende Datei ' + e.name)
+        if (!r.ok) throw Error('Missing file ' + e.name)
         return r.text()
       }),
     )
   const doc = new DOMParser().parseFromString(await files.get(path)!, 'image/svg+xml')
-  if (doc.documentElement.tagName !== 'svg') throw Error('Ungültige Grafik ' + e.name)
+  if (doc.documentElement.tagName !== 'svg') throw Error('Invalid graphic ' + e.name)
   return doc.documentElement as unknown as SVGSVGElement
 }
 export async function palette(l: Layer) {

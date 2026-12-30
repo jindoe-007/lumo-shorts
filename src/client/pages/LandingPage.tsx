@@ -6,48 +6,48 @@ import { SiteFooter } from "../components/SiteFooter";
 type HeroTab = "short" | "cast" | "sets";
 
 const HERO_TABS: Array<{ id: HeroTab; label: string }> = [
-  { id: "short", label: "Fertiger Short" },
-  { id: "cast", label: "Figuren-Cast" },
-  { id: "sets", label: "Kulissen" },
+  { id: "short", label: "Sample Short" },
+  { id: "cast", label: "Character Cast" },
+  { id: "sets", label: "Sets" },
 ];
 
 const FEATURED_CAST = [
-  { id: "spaGrant", name: "Grant", role: "Hauptfigur · Cutout-Rig" },
-  { id: "spaJune", name: "June", role: "Hauptfigur · Cutout-Rig" },
-  { id: "stenz", name: "Stenz", role: "Büro & Satire" },
+  { id: "spaGrant", name: "Grant", role: "Lead · Cutout Rig" },
+  { id: "spaJune", name: "June", role: "Lead · Cutout Rig" },
+  { id: "stenz", name: "Stenz", role: "Office & Satire" },
   { id: "kit", name: "Kit", role: "Ensemble" },
 ];
 
 const FEATURED_SETS = [
-  { id: "livingroom", name: "Wohnzimmer" },
-  { id: "newsStudio", name: "Nachrichtenstudio" },
-  { id: "park", name: "Stadtpark" },
+  { id: "livingroom", name: "Living Room" },
+  { id: "newsStudio", name: "News Studio" },
+  { id: "park", name: "City Park" },
 ];
 
 const STARTER_EPISODES = [
   {
     id: "pommes",
-    title: "Die letzte Pommes",
-    meta: "9 Szenen · 16 Sek. · Abendhafen",
-    summary: "Stummer Slapstick-Pilot mit Grant, June, Möwe und voller Gelenk-Choreografie.",
+    title: "The Last Fry",
+    meta: "9 scenes · 16 s · Evening Harbor",
+    summary: "Silent slapstick pilot starring Grant, June, a seagull, and full articulated joint choreography.",
     setThumb: "/library/sets/park.svg",
     castIds: ["spaGrant", "spaJune"],
   },
   {
     id: "meeting",
-    title: "Nur ein Klick",
-    meta: "7 Szenen · Büro & Studio",
-    summary: "Satirischer Kurz-Short mit Grant und Stenz — direkt editierbar in der Timeline.",
+    title: "Just One Click",
+    meta: "7 scenes · Office & Studio",
+    summary: "Satirical short with Grant and Stenz — ready to edit shot by shot on the timeline.",
     setThumb: "/library/sets/newsStudio.svg",
     castIds: ["spaGrant", "stenz"],
   },
   {
     id: "frequent-walker",
     title: "Frequent Walker",
-    meta: "Mehrere Szenen · Geh-Animation",
-    summary: "Vorlage für Laufzyklen, Kamerafahrten und Cutout-Timing im 9:16-Format.",
+    meta: "9 scenes · Walk Cycle",
+    summary: "Template showcasing walk cycles, camera moves, and cutout timing in 9:16 vertical format.",
     setThumb: "/library/sets/livingroom.svg",
-    castIds: ["spaGrant", "spaJune"],
+    castIds: ["spaGrant", "stenz"],
   },
 ];
 
@@ -55,7 +55,7 @@ export function LandingPage({ onNavigate }: { onNavigate: (path: string) => void
   const [heroTab, setHeroTab] = useState<HeroTab>("short");
 
   useEffect(() => {
-    document.title = "Lumo Shorts — Animierte 9:16-Shorts im festen Cutout-Stil";
+    document.title = "Lumo Shorts — Animated 9:16 shorts in one fixed cutout style";
   }, []);
 
   const go = (path: string) => (e: React.MouseEvent) => {
@@ -71,15 +71,15 @@ export function LandingPage({ onNavigate }: { onNavigate: (path: string) => void
         onNavigate={onNavigate}
         actions={
           <a href="/studio" onClick={go("/studio")} className="lumo-btn lumo-btn-solid">
-            <span>Studio öffnen</span>
+            <span>Open Studio</span>
             <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         }
       >
-        <nav className="landing-nav" aria-label="Landingpage Navigation">
+        <nav className="landing-nav" aria-label="Landing page navigation">
           <a href="#workflows">Workflow</a>
-          <a href="#cast">Figuren</a>
-          <a href="#shorts">Starter-Shorts</a>
+          <a href="#cast">Characters</a>
+          <a href="#shorts">Starter Shorts</a>
         </nav>
       </PageHeader>
 
@@ -88,38 +88,38 @@ export function LandingPage({ onNavigate }: { onNavigate: (path: string) => void
         <section className="landing-hero">
           <div className="page-width landing-hero-grid">
             <div>
-              <span className="landing-eyebrow">Ein fester Stil · 9:16 Paper-Cutout</span>
+              <span className="landing-eyebrow">One Fixed Style · 9:16 Paper-Cutout</span>
               <h1 className="mt-3">
-                Deine Shorts,
+                Your shorts,
                 <br />
-                Szene für Szene.
+                scene by scene.
               </h1>
               <p className="landing-hero-lead">
-                Erstelle animierte Hochkant-Shorts in einem einzigen, konsistenten Cutout-Stil.
-                Baue deine eigenen beweglichen Figuren, animiere Szenen mit Keyframes und exportiere direkt als 1080×1920 MP4.
+                Create animated vertical shorts in a single, consistent paper-cutout style.
+                Build articulated characters, direct scenes with keyframes, and export directly to 1080×1920 MP4.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <a href="/studio" onClick={go("/studio")} className="lumo-btn lumo-btn-solid min-h-[42px] px-5">
-                  <span>Studio öffnen</span>
+                  <span>Open Studio</span>
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
                 <a href="/studio/characters" onClick={go("/studio/characters")} className="lumo-btn min-h-[42px] px-5">
                   <UserPlus size={15} aria-hidden="true" />
-                  <span>Figur erstellen</span>
+                  <span>Create Character</span>
                 </a>
               </div>
               <div className="mt-8 flex flex-wrap gap-6 border-t border-line pt-5 text-xs text-ink-muted">
                 <div>
-                  <strong className="block text-sm font-semibold text-ink">1 fester Hausstil</strong>
-                  Paper-Cutout 4-Ansichten-Rigs
+                  <strong className="block text-sm font-semibold text-ink">1 Fixed House Style</strong>
+                  Paper-cutout 4-view rigs
                 </div>
                 <div>
-                  <strong className="block text-sm font-semibold text-ink">10+ Starter-Figuren &amp; Creator</strong>
-                  Eigene Charaktere sofort animierbar
+                  <strong className="block text-sm font-semibold text-ink">10+ Starter Characters &amp; Builder</strong>
+                  Custom rigs ready to animate
                 </div>
                 <div>
                   <strong className="block text-sm font-semibold text-ink">1080 × 1920 · 30 fps</strong>
-                  Lokaler MP4-Export ohne Cloud
+                  Local MP4 export, no cloud needed
                 </div>
               </div>
             </div>
@@ -127,7 +127,7 @@ export function LandingPage({ onNavigate }: { onNavigate: (path: string) => void
             {/* Interactive Preview Card */}
             <div className="studio-card overflow-hidden p-4">
               <div className="flex items-center justify-between gap-2 pb-3">
-                <div className="flex items-center gap-1.5" role="group" aria-label="Vorschau wechseln">
+                <div className="flex items-center gap-1.5" role="group" aria-label="Switch preview">
                   {HERO_TABS.map((tab) => (
                     <button
                       key={tab.id}
@@ -202,35 +202,35 @@ export function LandingPage({ onNavigate }: { onNavigate: (path: string) => void
           <div className="page-width">
             <div className="landing-section-heading">
               <span className="landing-eyebrow">Workflow</span>
-              <h2>Von deiner Figur zum fertigen Short — alles im selben Stil.</h2>
+              <h2>From character design to finished short — all in one style.</h2>
               <p>
-                Keine Stilbrüche, kein umständliches Modell-Tuning: Das komplette Studio arbeitet auf einem
-                einheitlichen Paper-Cutout-System mit echten Gelenk-Rigs.
+                No style drift, no fiddly model tuning: the entire studio runs on a single unified paper-cutout
+                system with deterministic articulated rigs.
               </p>
             </div>
 
             <div className="grid gap-4 md:grid-cols-3">
               <article className="studio-card flex flex-col gap-3 p-6">
                 <div className="flex items-center justify-between">
-                  <span className="landing-eyebrow">01 · Figuren</span>
+                  <span className="landing-eyebrow">01 · Characters</span>
                   <UserPlus size={18} className="text-accent" aria-hidden="true" />
                 </div>
-                <h3 className="m-0 text-lg font-semibold">Eigene Figuren bauen</h3>
+                <h3 className="m-0 text-lg font-semibold">Build custom characters</h3>
                 <p className="m-0 text-sm leading-relaxed text-ink-muted">
-                  Wähle Körperbau, Frisur, Bart, Brille, Kopfbedeckung und Outfitfarben. Jede Figur entsteht sofort mit
-                  4 Ansichten (Front, 3/4, Profil, Rücken), 9 Stimmungen und 7 Mundformen.
+                  Pick body type, hairstyle, beard, glasses, headwear, and outfit colors. Every character is
+                  generated with 4 views (front, three-quarter, profile, back), 9 moods, and 7 mouth shapes.
                 </p>
               </article>
 
               <article className="studio-card flex flex-col gap-3 p-6">
                 <div className="flex items-center justify-between">
-                  <span className="landing-eyebrow">02 · Regie &amp; Timeline</span>
+                  <span className="landing-eyebrow">02 · Director &amp; Timeline</span>
                   <Layers size={18} className="text-accent" aria-hidden="true" />
                 </div>
-                <h3 className="m-0 text-lg font-semibold">Szenen &amp; Keyframes animieren</h3>
+                <h3 className="m-0 text-lg font-semibold">Animate scenes &amp; keyframes</h3>
                 <p className="m-0 text-sm leading-relaxed text-ink-muted">
-                  Ziehe Figuren, 32 Kulissen und 50 Requisiten auf die 9:16-Bühne. Steuere Gelenke, Gesten, Kamera-Zoom,
-                  Untertitel und Schnitt direkt in der PixiJS-Vorschau.
+                  Drop characters, 32 sets, and 45+ props onto the 9:16 stage. Direct joints, gestures, camera
+                  zoom, captions, and cuts straight inside the PixiJS preview.
                 </p>
               </article>
 
@@ -239,10 +239,10 @@ export function LandingPage({ onNavigate }: { onNavigate: (path: string) => void
                   <span className="landing-eyebrow">03 · Export</span>
                   <Film size={18} className="text-accent" aria-hidden="true" />
                 </div>
-                <h3 className="m-0 text-lg font-semibold">Lokal als MP4 rendern</h3>
+                <h3 className="m-0 text-lg font-semibold">Render locally to MP4</h3>
                 <p className="m-0 text-sm leading-relaxed text-ink-muted">
-                  Speichere Episoden lokal als JSON und rendere fertige 1080×1920-Videos mit 30 fps in H.264 — bereit
-                  für YouTube Shorts, Reels oder TikTok.
+                  Save episodes locally as clean JSON and render crisp 1080×1920 H.264 videos at 30 fps — ready
+                  for YouTube Shorts, Reels, or TikTok.
                 </p>
               </article>
             </div>
@@ -254,16 +254,16 @@ export function LandingPage({ onNavigate }: { onNavigate: (path: string) => void
           <div className="page-width">
             <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
               <div className="landing-section-heading !mb-0">
-                <span className="landing-eyebrow">Figuren-Studio</span>
-                <h2>Ein konsistenter Cast — erweiterbar in Sekunden.</h2>
+                <span className="landing-eyebrow">Character Studio</span>
+                <h2>A consistent cast — expandable in seconds.</h2>
                 <p>
-                  Nutze bestehende Figuren oder erstelle eigene Charaktere im Paper-Cutout-Stil, die sofort in allen
-                  Shorts verfügbar sind.
+                  Start with the built-in cast or build new paper-cutout characters that instantly appear across
+                  every episode.
                 </p>
               </div>
               <a href="/studio/characters" onClick={go("/studio/characters")} className="lumo-btn">
                 <Sparkles size={15} aria-hidden="true" />
-                <span>Zum Figuren-Studio</span>
+                <span>Go to Character Studio</span>
               </a>
             </div>
 
@@ -292,9 +292,9 @@ export function LandingPage({ onNavigate }: { onNavigate: (path: string) => void
         <section id="shorts" className="landing-section">
           <div className="page-width">
             <div className="landing-section-heading">
-              <span className="landing-eyebrow">Starter-Episoden</span>
-              <h2>Direkt öffnen, kopieren und weiterbauen.</h2>
-              <p>Alle Beispiel-Shorts liegen lokal im Studio bereit und lassen sich Szene für Szene anpassen.</p>
+              <span className="landing-eyebrow">Starter Episodes</span>
+              <h2>Open, duplicate, and build from real shorts.</h2>
+              <p>All sample episodes live locally inside the studio and can be edited scene by scene.</p>
             </div>
 
             <div className="grid gap-4 md:grid-cols-3">
@@ -341,20 +341,20 @@ export function LandingPage({ onNavigate }: { onNavigate: (path: string) => void
           <div className="page-width">
             <div className="studio-card flex flex-wrap items-center justify-between gap-6 p-8 md:p-10">
               <div>
-                <span className="landing-eyebrow">Bereit?</span>
+                <span className="landing-eyebrow">Ready?</span>
                 <h2 className="mt-2 text-2xl font-semibold tracking-tight md:text-3xl">
-                  Starte deinen ersten Lumo Short.
+                  Start your first Lumo Short.
                 </h2>
                 <p className="mt-2 max-w-xl text-sm text-ink-muted">
-                  Erstelle zuerst deine eigene Figur im Cutout-Stil oder öffne direkt eine neue Episode im 9:16-Editor.
+                  Design your own paper-cutout character first or jump straight into a new episode in the 9:16 editor.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">
                 <a href="/studio/characters" onClick={go("/studio/characters")} className="lumo-btn min-h-[42px] px-5">
-                  <span>Figur gestalten</span>
+                  <span>Design Character</span>
                 </a>
                 <a href="/studio" onClick={go("/studio")} className="lumo-btn lumo-btn-solid min-h-[42px] px-5">
-                  <span>Studio öffnen</span>
+                  <span>Open Studio</span>
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
               </div>

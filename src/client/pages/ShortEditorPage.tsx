@@ -34,7 +34,7 @@ export function ShortEditorPage({
             className="lumo-btn lumo-btn-quiet !min-h-[30px] !px-2.5 !text-xs"
           >
             <ArrowLeft size={14} aria-hidden="true" />
-            <span>Alle Shorts</span>
+            <span>All Shorts</span>
           </a>
           <span className="h-4 w-px bg-line" aria-hidden="true" />
           <a
@@ -54,17 +54,17 @@ export function ShortEditorPage({
             className="lumo-btn !min-h-[30px] !px-2.5 !text-xs"
           >
             <Users size={13} aria-hidden="true" />
-            <span>Figuren-Studio</span>
+            <span>Character Studio</span>
           </a>
           <a
             href={editorUrl}
             target="_blank"
             rel="noreferrer"
             className="lumo-btn lumo-btn-quiet !min-h-[30px] !px-2.5 !text-xs"
-            title="Editor in eigenem Tab öffnen"
+            title="Open editor in a new tab"
           >
             <ExternalLink size={13} aria-hidden="true" />
-            <span className="hidden sm:inline">Vollbild-Tab</span>
+            <span className="hidden sm:inline">Open Tab</span>
           </a>
         </div>
       </div>

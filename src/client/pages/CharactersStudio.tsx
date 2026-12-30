@@ -62,7 +62,7 @@ function ColorPickerRow({
         ))}
         <input
           type="color"
-          aria-label={`${label} eigene Farbe`}
+          aria-label={`${label} custom color`}
           value={value}
           onChange={(e) => onChange(e.target.value.toUpperCase())}
           className="h-6 w-7 cursor-pointer rounded border border-line bg-transparent p-0"
@@ -105,12 +105,12 @@ export function CharactersStudio({
         setDraft(structuredClone(list[0]));
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Figuren konnten nicht geladen werden.");
+      setError(err instanceof Error ? err.message : "Could not load characters.");
     }
   }, [startNew]);
 
   useEffect(() => {
-    document.title = "Figuren · Lumo Shorts Studio";
+    document.title = "Characters · Lumo Shorts Studio";
     void loadCharacters();
   }, [loadCharacters]);
 
@@ -149,23 +149,23 @@ export function CharactersStudio({
       setDraft(saved);
       await loadCharacters();
       setFilterTab("custom");
-      setSavedNotice(`„${saved.name}“ gespeichert — sofort in allen Shorts verfügbar.`);
+      setSavedNotice(`Saved “${saved.name}” — immediately available in all shorts.`);
       setTimeout(() => setSavedNotice(null), 4000);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Speichern fehlgeschlagen.");
+      setError(err instanceof Error ? err.message : "Could not save character.");
     } finally {
       setSaving(false);
     }
   }
 
   async function handleDelete(id: string, name: string) {
-    if (!window.confirm(`Eigene Figur „${name}“ wirklich löschen?`)) return;
+    if (!window.confirm(`Delete custom character “${name}”?`)) return;
     try {
       await studioApi.deleteCharacter(id);
       if (draft.id === id) setDraft(makeFreshDraft());
       await loadCharacters();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Löschen fehlgeschlagen.");
+      setError(err instanceof Error ? err.message : "Could not delete character.");
     }
   }
 
@@ -191,11 +191,11 @@ export function CharactersStudio({
             }}
           >
             <Plus size={15} aria-hidden="true" />
-            <span>Neue Figur</span>
+            <span>New Character</span>
           </button>
           <button type="button" disabled={saving} className="lumo-btn lumo-btn-solid" onClick={handleSave}>
             <Save size={15} aria-hidden="true" />
-            <span>{saving ? "Speichere…" : "Figur speichern"}</span>
+            <span>{saving ? "Saving…" : "Save Character"}</span>
           </button>
         </div>
       }
@@ -203,11 +203,11 @@ export function CharactersStudio({
       <div className="page-width py-6 md:py-8">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
           <div>
-            <span className="landing-eyebrow">Fester Hausstil · Paper-Cutout Rig Builder</span>
-            <h1 className="mt-1 text-2xl font-semibold tracking-tight md:text-3xl">Figuren-Studio</h1>
+            <span className="landing-eyebrow">Fixed House Style · Paper-Cutout Rig Builder</span>
+            <h1 className="mt-1 text-2xl font-semibold tracking-tight md:text-3xl">Character Studio</h1>
             <p className="mt-1 text-sm text-ink-muted">
-              Gestalte eigene Figuren im festen Cutout-Stil. Jede gespeicherte Figur erhält automatisch alle 4 Ansichten
-              und Gelenke für den Shorts-Editor.
+              Design custom characters in the fixed cutout style. Every saved character automatically gets all 4 views
+              and articulated joints inside the Shorts Editor.
             </p>
           </div>
           {savedNotice && (
@@ -226,9 +226,9 @@ export function CharactersStudio({
         {/* Main Creator Grid */}
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_420px]">
           {/* Left: Live 4-View Paper-Cutout Preview Stage */}
-          <section className="studio-card flex flex-col justify-between p-5" aria-label="Live-Vorschau">
+          <section className="studio-card flex flex-col gap-5 p-5" aria-label="Live preview">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap gap-1.5" role="group" aria-label="Ansicht wählen">
+              <div className="flex flex-wrap gap-1.5" role="group" aria-label="Select view">
                 {(Object.entries(views) as Array<[PreviewView, string]>).map(([vid, vlabel]) => (
                   <button
                     key={vid}
@@ -253,7 +253,7 @@ export function CharactersStudio({
                   }
                 >
                   <Shuffle size={13} aria-hidden="true" />
-                  <span>Zufall</span>
+                  <span>Randomize</span>
                 </button>
                 <button
                   type="button"
@@ -272,7 +272,7 @@ export function CharactersStudio({
 
             {/* Paper Stage Canvas */}
             <div
-              className="my-5 flex min-h-[420px] items-center justify-center rounded-xl border border-line p-6"
+              className="flex flex-1 min-h-[460px] items-center justify-center rounded-xl border border-line p-6"
               style={{
                 backgroundImage:
                   "radial-gradient(circle at 1px 1px, var(--color-canvas-dot) 1px, transparent 0)",
@@ -281,7 +281,7 @@ export function CharactersStudio({
               }}
             >
               <div
-                className="h-[360px] w-full max-w-[280px] [&>svg]:h-full [&>svg]:w-full"
+                className="h-[380px] w-full max-w-[300px] [&>svg]:h-full [&>svg]:w-full"
                 dangerouslySetInnerHTML={{ __html: previewSvg }}
               />
             </div>
@@ -289,7 +289,7 @@ export function CharactersStudio({
             {/* Live Expression & Mouth Tester */}
             <div className="grid gap-3 border-t border-line pt-4 sm:grid-cols-2">
               <label className="grid gap-1 text-xs text-ink-muted">
-                Ausdruck testen (9 Stimmungen)
+                Test expression (9 moods)
                 <select
                   className="studio-input"
                   value={previewMood}
@@ -303,7 +303,7 @@ export function CharactersStudio({
                 </select>
               </label>
               <label className="grid gap-1 text-xs text-ink-muted">
-                Mundform testen (Lip-Sync)
+                Test mouth shape (lip-sync)
                 <select
                   className="studio-input"
                   value={previewMouth}
@@ -320,38 +320,38 @@ export function CharactersStudio({
           </section>
 
           {/* Right: Character Inspector Controls */}
-          <aside className="studio-card flex flex-col gap-5 p-5" aria-label="Figur anpassen">
+          <aside className="studio-card flex flex-col gap-5 p-5" aria-label="Customize character">
             <div className="grid gap-3 border-b border-line pb-4">
               <label className="grid gap-1 text-xs font-medium text-ink-secondary">
-                Name der Figur
+                Character Name
                 <input
                   type="text"
                   className="studio-input"
                   maxLength={60}
                   value={draft.name}
                   onChange={(e) => setDraft({ ...draft, name: e.target.value })}
-                  placeholder="z. B. Milo"
+                  placeholder="e.g. Milo"
                 />
               </label>
               <label className="grid gap-1 text-xs font-medium text-ink-secondary">
-                Rolle / Notiz (optional)
+                Role / Note (optional)
                 <input
                   type="text"
                   className="studio-input"
                   maxLength={80}
                   value={draft.role}
                   onChange={(e) => setDraft({ ...draft, role: e.target.value })}
-                  placeholder="z. B. Barista, Nachbar, Chef"
+                  placeholder="e.g. Product Lead, Host, Barista"
                 />
               </label>
 
               <div className="grid grid-cols-2 gap-3 pt-1">
                 <div className="grid gap-1.5">
-                  <span className="text-xs text-ink-secondary">Körperbau</span>
+                  <span className="text-xs text-ink-secondary">Body Type</span>
                   <div className="flex gap-1.5">
                     {([
-                      ["adult", "Erwachsen"],
-                      ["kid", "Kind"],
+                      ["adult", "Adult"],
+                      ["kid", "Kid"],
                     ] as const).map(([id, label]) => (
                       <button
                         key={id}
@@ -366,11 +366,11 @@ export function CharactersStudio({
                   </div>
                 </div>
                 <div className="grid gap-1.5">
-                  <span className="text-xs text-ink-secondary">Augen / Stil</span>
+                  <span className="text-xs text-ink-secondary">Eyes / Style</span>
                   <div className="flex gap-1.5">
                     {([
-                      ["male", "Klassisch"],
-                      ["female", "Wimpern"],
+                      ["male", "Classic"],
+                      ["female", "Lashes"],
                     ] as const).map(([id, label]) => (
                       <button
                         key={id}
@@ -390,14 +390,14 @@ export function CharactersStudio({
             {/* Face & Hair */}
             <div className="grid gap-3.5 border-b border-line pb-4">
               <ColorPickerRow
-                label="Hautfarbe"
+                label="Skin Tone"
                 value={draft.appearance.skinColor}
                 swatches={SKIN_SWATCHES}
                 onChange={(skinColor) => patchAppearance({ skinColor })}
               />
 
               <div className="grid gap-1.5">
-                <span className="text-xs text-ink-secondary">Frisur</span>
+                <span className="text-xs text-ink-secondary">Hairstyle</span>
                 <div className="flex flex-wrap gap-1.5">
                   {HAIR_STYLES.map((h) => (
                     <button
@@ -414,7 +414,7 @@ export function CharactersStudio({
               </div>
 
               <ColorPickerRow
-                label="Haarfarbe"
+                label="Hair Color"
                 value={draft.appearance.hairColor}
                 swatches={HAIR_SWATCHES}
                 onChange={(hairColor) => patchAppearance({ hairColor, beardColor: hairColor })}
@@ -422,7 +422,7 @@ export function CharactersStudio({
 
               <div className="grid grid-cols-2 gap-3">
                 <label className="grid gap-1 text-xs text-ink-secondary">
-                  Bart
+                  Beard
                   <select
                     className="studio-input"
                     value={draft.appearance.beardStyle}
@@ -436,7 +436,7 @@ export function CharactersStudio({
                   </select>
                 </label>
                 <label className="grid gap-1 text-xs text-ink-secondary">
-                  Brille
+                  Glasses
                   <select
                     className="studio-input"
                     value={draft.appearance.glasses}
@@ -453,7 +453,7 @@ export function CharactersStudio({
 
               <div className="grid gap-2">
                 <label className="grid gap-1 text-xs text-ink-secondary">
-                  Kopfbedeckung
+                  Headwear
                   <select
                     className="studio-input"
                     value={draft.appearance.headwear}
@@ -468,7 +468,7 @@ export function CharactersStudio({
                 </label>
                 {draft.appearance.headwear !== "none" && (
                   <ColorPickerRow
-                    label="Mützen- / Cap-Farbe"
+                    label="Headwear Color"
                     value={draft.appearance.headwearColor}
                     swatches={OUTFIT_SWATCHES}
                     onChange={(headwearColor) => patchAppearance({ headwearColor })}
@@ -481,7 +481,7 @@ export function CharactersStudio({
             <div className="grid gap-3.5">
               <div className="grid grid-cols-2 gap-3">
                 <label className="grid gap-1 text-xs text-ink-secondary">
-                  Oberteil
+                  Top
                   <select
                     className="studio-input"
                     value={draft.appearance.shirtStyle}
@@ -495,7 +495,7 @@ export function CharactersStudio({
                   </select>
                 </label>
                 <label className="grid gap-1 text-xs text-ink-secondary">
-                  Hose
+                  Bottom
                   <select
                     className="studio-input"
                     value={draft.appearance.pantsStyle}
@@ -511,21 +511,21 @@ export function CharactersStudio({
               </div>
 
               <ColorPickerRow
-                label="Oberteil-Farbe"
+                label="Top Color"
                 value={draft.appearance.shirtColor}
                 swatches={OUTFIT_SWATCHES}
                 onChange={(shirtColor) => patchAppearance({ shirtColor })}
               />
 
               <ColorPickerRow
-                label="Hosen-Farbe"
+                label="Pants Color"
                 value={draft.appearance.pantsColor}
                 swatches={["#26344A", "#2B313D", "#4F5D6B", "#5B4A3F", "#3A4E48", "#8B7D6B"]}
                 onChange={(pantsColor) => patchAppearance({ pantsColor })}
               />
 
               <ColorPickerRow
-                label="Schuh-Farbe"
+                label="Shoe Color"
                 value={draft.appearance.shoeColor}
                 swatches={["#1D222B", "#3A312C", "#465451", "#783B35", "#D8D4C9"]}
                 onChange={(shoeColor) => patchAppearance({ shoeColor })}
@@ -540,21 +540,21 @@ export function CharactersStudio({
                   onClick={() => handleDelete(draft.id, draft.name)}
                 >
                   <Trash2 size={14} aria-hidden="true" />
-                  <span>Löschen</span>
+                  <span>Delete</span>
                 </button>
               ) : (
-                <span className="text-xs text-ink-muted">Noch ungespeichert</span>
+                <span className="text-xs text-ink-muted">Unsaved draft</span>
               )}
               <button type="button" disabled={saving} className="lumo-btn lumo-btn-solid" onClick={handleSave}>
                 <Save size={15} aria-hidden="true" />
-                <span>{saving ? "Speichere…" : "Speichern"}</span>
+                <span>{saving ? "Saving…" : "Save"}</span>
               </button>
             </div>
           </aside>
         </div>
 
         {/* Cast Library Below */}
-        <section className="mt-10 border-t border-line pt-8" aria-label="Figuren-Bibliothek">
+        <section className="mt-10 border-t border-line pt-8" aria-label="Character library">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-2">
               <button
@@ -563,7 +563,7 @@ export function CharactersStudio({
                 aria-pressed={filterTab === "custom"}
                 onClick={() => setFilterTab("custom")}
               >
-                Eigene Figuren ({customCharacters.length})
+                Custom Characters ({customCharacters.length})
               </button>
               <button
                 type="button"
@@ -571,7 +571,7 @@ export function CharactersStudio({
                 aria-pressed={filterTab === "builtin"}
                 onClick={() => setFilterTab("builtin")}
               >
-                Standard-Cast ({BUILTIN_CAST.length})
+                Starter Cast ({BUILTIN_CAST.length})
               </button>
             </div>
 
@@ -585,7 +585,7 @@ export function CharactersStudio({
                 <input
                   type="search"
                   className="studio-input !pl-8"
-                  placeholder="Cast durchsuchen…"
+                  placeholder="Search cast…"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                 />
@@ -596,10 +596,10 @@ export function CharactersStudio({
           {filterTab === "custom" ? (
             customCharacters.length === 0 ? (
               <div className="studio-card mt-5 p-8 text-center">
-                <p className="m-0 text-sm font-medium text-ink">Noch keine eigenen Figuren gespeichert.</p>
+                <p className="m-0 text-sm font-medium text-ink">No custom characters saved yet.</p>
                 <p className="mt-1 text-xs text-ink-muted">
-                  Stelle oben deine Figur zusammen und klicke auf „Figur speichern“ — sie erscheint sofort hier und in
-                  der Bibliothek jedes Shorts.
+                  Customize your character above and click “Save Character” — it will appear here and inside every
+                  short’s library right away.
                 </p>
               </div>
             ) : (
@@ -622,7 +622,7 @@ export function CharactersStudio({
                       />
                       <span className="mt-2 truncate w-full text-xs font-semibold text-ink">{c.name}</span>
                       <span className="truncate w-full text-[11px] text-ink-muted">
-                        {c.role || (c.bodyType === "kid" ? "Kind" : "Erwachsen")}
+                        {c.role || (c.bodyType === "kid" ? "Kid" : "Adult")}
                       </span>
                     </button>
                   );

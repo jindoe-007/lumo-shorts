@@ -38,44 +38,44 @@ export interface CustomCharacterRecord extends CharacterSpec {
 }
 
 export const HAIR_STYLES: Array<{ id: HairStyle; label: string }> = [
-  { id: "short", label: "Kurz" },
-  { id: "curls", label: "Locken" },
+  { id: "short", label: "Short" },
+  { id: "curls", label: "Curls" },
   { id: "spikes", label: "Spikes" },
   { id: "afro", label: "Afro" },
   { id: "bob", label: "Bob" },
-  { id: "long", label: "Lang" },
-  { id: "ponytail", label: "Zopf" },
-  { id: "bald", label: "Glatze" },
+  { id: "long", label: "Long" },
+  { id: "ponytail", label: "Ponytail" },
+  { id: "bald", label: "Bald" },
 ];
 
 export const BEARD_STYLES: Array<{ id: BeardStyle; label: string }> = [
-  { id: "none", label: "Keiner" },
-  { id: "mustache", label: "Schnurrbart" },
-  { id: "goatee", label: "Kinnbart" },
-  { id: "full", label: "Vollbart" },
+  { id: "none", label: "None" },
+  { id: "mustache", label: "Mustache" },
+  { id: "goatee", label: "Goatee" },
+  { id: "full", label: "Full Beard" },
 ];
 
 export const GLASSES_STYLES: Array<{ id: GlassesStyle; label: string }> = [
-  { id: "none", label: "Keine" },
-  { id: "round", label: "Rund" },
-  { id: "square", label: "Eckig" },
-  { id: "shades", label: "Sonnenbrille" },
+  { id: "none", label: "None" },
+  { id: "round", label: "Round" },
+  { id: "square", label: "Square" },
+  { id: "shades", label: "Shades" },
 ];
 
 export const HEADWEAR_STYLES: Array<{ id: HeadwearStyle; label: string }> = [
-  { id: "none", label: "Keine" },
-  { id: "beanie", label: "Mütze" },
+  { id: "none", label: "None" },
+  { id: "beanie", label: "Beanie" },
   { id: "cap", label: "Cap" },
 ];
 
 export const SHIRT_STYLES: Array<{ id: ShirtStyle; label: string }> = [
-  { id: "long", label: "Langarm" },
+  { id: "long", label: "Long Sleeve" },
   { id: "tee", label: "T-Shirt" },
   { id: "hoodie", label: "Hoodie" },
 ];
 
 export const PANTS_STYLES: Array<{ id: PantsStyle; label: string }> = [
-  { id: "long", label: "Lang" },
+  { id: "long", label: "Pants" },
   { id: "shorts", label: "Shorts" },
 ];
 
@@ -111,8 +111,8 @@ export const OUTFIT_SWATCHES = [
 ];
 
 export const DEFAULT_CHARACTER_SPEC: Omit<CharacterSpec, "id"> = {
-  name: "Neue Figur",
-  role: "Hauptfigur",
+  name: "New Character",
+  role: "Lead",
   bodyType: "adult",
   gender: "male",
   appearance: {
@@ -154,7 +154,7 @@ export function slugifyCharacterId(name: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 42);
-  return `custom-${base || "figur"}`;
+  return `custom-${base || "character"}`;
 }
 
 export function normalizeCharacterSpec(input: Record<string, unknown>): CharacterSpec {

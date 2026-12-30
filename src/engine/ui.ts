@@ -18,6 +18,6 @@ export async function api(path: string, body?: unknown) {
       : {},
   )
   const data = await res.json()
-  if (!res.ok) throw Error(data.error || 'Server nicht verfügbar.')
+  if (!res.ok) throw Error(data.error || 'Server unavailable.')
   return data
 }

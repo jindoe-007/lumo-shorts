@@ -43,38 +43,38 @@ export const uid = () => crypto.randomUUID()
 export const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(max, n))
 export const moods = {
   neutral: 'Neutral',
-  happy: 'Fröhlich',
-  annoyed: 'Genervt',
-  worried: 'Besorgt',
-  rage: 'Wütend',
-  smug: 'Selbstgefällig',
-  shocked: 'Erschrocken',
-  panic: 'Panik',
-  tired: 'Müde',
+  happy: 'Happy',
+  annoyed: 'Annoyed',
+  worried: 'Worried',
+  rage: 'Angry',
+  smug: 'Smug',
+  shocked: 'Shocked',
+  panic: 'Panic',
+  tired: 'Tired',
 }
 export const motions = {
   still: 'Still',
-  idle: 'Atmen',
-  reach: 'Greifen rechts',
-  reachLeft: 'Greifen links',
-  recoil: 'Erschrecken',
-  walk: 'Gehen',
-  jump: 'Hüpfen',
-  nod: 'Nicken',
-  shake: 'Zittern',
-  wave: 'Winken',
-  turn: 'Drehen',
-  pop: 'Auftauchen',
+  idle: 'Breathing',
+  reach: 'Reach Right',
+  reachLeft: 'Reach Left',
+  recoil: 'Recoil',
+  walk: 'Walk',
+  jump: 'Jump',
+  nod: 'Nod',
+  shake: 'Shake',
+  wave: 'Wave',
+  turn: 'Turn',
+  pop: 'Pop In',
 }
-export const poses = { idle: 'Ruhig', point: 'Zeigen', both: 'Jubeln', shrug: 'Schulterzucken' }
+export const poses = { idle: 'Idle', point: 'Point', both: 'Cheer', shrug: 'Shrug' }
 export const mouths = {
-  closed: 'Zu',
-  smile: 'Lächeln',
-  smallO: 'Staunen',
-  wideOpen: 'Offen',
-  scream: 'Schrei',
+  closed: 'Closed',
+  smile: 'Smile',
+  smallO: 'Small O',
+  wideOpen: 'Wide Open',
+  scream: 'Scream',
 }
-export const views = { front: 'Front', 'three-quarter': 'Dreiviertel', side: 'Profil', back: 'Rücken' }
+export const views = { front: 'Front', 'three-quarter': 'Three-Quarter', side: 'Profile', back: 'Back' }
 export type Layer = Controls & {
   keys?: Key[]
   autoBlink?: boolean
@@ -145,7 +145,7 @@ export function locate(p: Episode, frame: number) {
     local = clamp(frame - offsets[index], 0, s.frames - 1)
   return { index, s, local, u: local / Math.max(1, s.frames - 1) }
 }
-export function scene(set = 'livingroom', name = 'Neue Szene'): Shot {
+export function scene(set = 'livingroom', name = 'New Scene'): Shot {
   return {
     id: uid(),
     name,
@@ -194,7 +194,7 @@ function expand(s: Shot) {
 export const pilot = (): Episode => ({
   version: 2,
   id: 'pommes',
-  title: 'Die letzte Pommes',
+  title: 'The Last Fry',
   scenes: shots.map((shot, i) => {
     const start = Math.round(shot.start * FPS),
       span = (shots[i + 1] ? Math.round(shots[i + 1].start * FPS) : frameCount) - start
@@ -209,7 +209,7 @@ export function fromScript(title: string, script: string): Episode {
   return {
     version: 2,
     id: uid(),
-    title: title.trim() || 'Neue Folge',
+    title: title.trim() || 'New Episode',
     scenes: (lines.length ? lines : ['']).map((line, i) => {
       const [action, caption = '', location = '', cast = '', length = ''] = line
         .split('|')
@@ -219,19 +219,19 @@ export function fromScript(title: string, script: string): Episode {
           (a) => a.type === type && [a.id, a.name].some((v) => v.toLowerCase() === token.toLowerCase()),
         )
       if (location && !match('sets', location))
-        throw Error('Zeile ' + (i + 1) + ' · Unbekannte Kulisse „' + location + '“')
+        throw Error('Line ' + (i + 1) + ' · Unknown set “' + location + '”')
       if (length && (!Number.isFinite(Number(length)) || Number(length) <= 0 || Number(length) > 60))
-        throw Error('Zeile ' + (i + 1) + ' · Dauer muss zwischen 0 und 60 s liegen.')
+        throw Error('Line ' + (i + 1) + ' · Duration must be between 0 and 60 s.')
       const s = scene(
         match('sets', location)?.id ?? 'livingroom',
-        action.slice(0, 52) || 'Szene ' + (i + 1),
+        action.slice(0, 52) || 'Scene ' + (i + 1),
       )
       s.note = action
       s.caption = caption.slice(0, 150)
       if (Number(length) > 0) s.frames = clamp(Math.round(Number(length) * FPS), 1, 1800)
       for (const name of cast.split(',').map((a) => a.trim())) {
         const asset = match('cast', name) || match('props', name)
-        if (!asset && name) throw Error('Zeile ' + (i + 1) + ' · Unbekannter Name „' + name + '“')
+        if (!asset && name) throw Error('Line ' + (i + 1) + ' · Unknown name “' + name + '”')
         if (asset) s.layers.push(layer(asset, s))
       }
       const people = s.layers.filter((l) => l.type === 'cast')
@@ -280,7 +280,7 @@ export function sample(s: Shot, local: number) {
   }
 }
 export function split(s: Shot, at: number) {
-  if (at <= 0 || at >= s.frames) throw Error('Schnitt innerhalb der Szene setzen.')
+  if (at <= 0 || at >= s.frames) throw Error('Place the split inside the scene.')
   const b = duplicate(s)
   const left = (s.span * at) / s.frames
   b.start += left
@@ -303,7 +303,7 @@ export function validate(data: unknown): Episode {
   const ids = new Set<string>()
   function check(id: string) {
     if (typeof id !== 'string' || !/^[a-zA-Z0-9_-]{1,70}$/.test(id) || ids.has(id))
-      throw Error('Ungültige oder doppelte ID')
+      throw Error('Invalid or duplicate ID')
     ids.add(id)
   }
   if (
@@ -313,14 +313,14 @@ export function validate(data: unknown): Episode {
     !p.scenes.length ||
     p.scenes.length > 150
   )
-    throw Error('Ungültiges Lumo-V2-Projekt (1 bis 150 Szenen).')
+    throw Error('Invalid Lumo V2 project (1 to 150 scenes).')
   check(p.id)
   for (const s of p.scenes) {
     check(s.id)
-    if (s.direction !== undefined && !str(s.direction, 1200)) throw Error('Ungültiger Regieauftrag')
-    if (s.pacing !== undefined && !['cutout','smooth'].includes(s.pacing)) throw Error('Ungültiger Bewegungsstil')
+    if (s.direction !== undefined && !str(s.direction, 1200)) throw Error('Invalid director brief')
+    if (s.pacing !== undefined && !['cutout','smooth'].includes(s.pacing)) throw Error('Invalid motion style')
     if (s.sound !== undefined && (typeof s.sound !== 'string' || !/^step[0-8]$/.test(s.sound)))
-      throw Error('Unbekannte Tonspur')
+      throw Error('Unknown audio track')
     if (
       s.set === 'pilot' &&
       Array.isArray(s.layers) &&
@@ -349,7 +349,7 @@ export function validate(data: unknown): Episode {
       !num(s.start, 0, frameCount) ||
       !num(s.span, 0, frameCount - s.start + 1e-8)
     )
-      throw Error('Ungültige Szene oder zu viele Ebenen.')
+      throw Error('Invalid scene or too many layers.')
     if (
       s.range &&
       (!Array.isArray(s.range) ||
@@ -357,7 +357,7 @@ export function validate(data: unknown): Episode {
         !num(s.range[1], 1, 1800) ||
         !num(s.range[2] ?? 1, 0, 1800))
     )
-      throw Error('Ungültiger Schnitt.')
+      throw Error('Invalid cut range.')
     for (const l of s.layers) {
       check(l.id)
       function validField(k: string, v: unknown) {
@@ -376,7 +376,7 @@ export function validate(data: unknown): Episode {
       }
       for (const field of Object.keys(defaults) as (keyof Controls)[])
         if (l[field] !== undefined && !validField(field, l[field]))
-          throw Error('Ungültiger Regler ' + field)
+          throw Error('Invalid control ' + field)
       if (
         l.keys !== undefined &&
         (!Array.isArray(l.keys) ||
@@ -390,12 +390,12 @@ export function validate(data: unknown): Episode {
               Object.entries(k.v).some(([field, v]) => !validField(field, v)),
           ))
       )
-        throw Error('Ungültige Keyframes für ' + l.name)
+        throw Error('Invalid keyframes for ' + l.name)
       for (const field of ['autoBlink', 'compact'] as const)
-        if (l[field] !== undefined && typeof l[field] !== 'boolean') throw Error('Ungültige Animation')
+        if (l[field] !== undefined && typeof l[field] !== 'boolean') throw Error('Invalid animation flag')
       if (l.armFront !== undefined && !['none', 'r', 'l', 'both'].includes(l.armFront))
-        throw Error('Ungültiger Vordergrund')
-      if (l.cadence !== undefined && ![10, 30].includes(l.cadence)) throw Error('Ungültige Bildrate')
+        throw Error('Invalid foreground arm')
+      if (l.cadence !== undefined && ![10, 30].includes(l.cadence)) throw Error('Invalid frame rate')
       if (
         !['cast', 'props'].includes(l.type) ||
         !find(l.type, l.asset) ||
@@ -416,7 +416,7 @@ export function validate(data: unknown): Episode {
         !l.colors ||
         !Object.entries(l.colors).every((pair) => pair.every((v) => /^#[0-9a-f]{6}$/i.test(v)))
       )
-        throw Error('Ungültige Figur oder Requisite.')
+        throw Error('Invalid character or prop.')
     }
   }
   return p
@@ -425,9 +425,9 @@ export function review(p: Episode) {
   const issues: string[] = []
   p.scenes.forEach((s, i) => {
     const add = (what: string) => issues.push(i + 1 + ' · ' + what)
-    if (s.frames < 9) add('Sehr kurzer Schnitt')
-    if (!s.layers.length && !s.caption && s.set !== 'pilot') add('Nur Kulisse')
-    if (s.caption.length > Math.max(20, (s.frames / FPS) * 20)) add('Wenig Lesezeit')
+    if (s.frames < 9) add('Very short cut')
+    if (!s.layers.length && !s.caption && s.set !== 'pilot') add('Set only')
+    if (s.caption.length > Math.max(20, (s.frames / FPS) * 20)) add('Short reading time')
     for (const l of s.layers) {
       if (
         [0, 1].some((k) => {
@@ -444,7 +444,7 @@ export function review(p: Episode) {
           return x < 18 || x > 522 || y < 28 || y > 932
         })
       )
-        add(l.name + ' am Bildrand oder außerhalb')
+        add(l.name + ' near edge or off-frame')
     }
   })
   return issues

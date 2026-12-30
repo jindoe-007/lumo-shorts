@@ -17,14 +17,14 @@ import { studioApi, type ProjectSummary } from "../lib/api";
 import { StudioLayout } from "./StudioLayout";
 
 const EXAMPLE_SCRIPT = [
-  "Die Ansage | Wir sparen ab heute Zeit. | newsStudio | spaJune | 2.5",
-  "Das Team wartet | Wer hat den Kaffee? | livingroom | spaGrant, spaJune | 3",
-  "Die Antwort | Die Pause macht jetzt die Maschine. | kitchenTable | spaGrant, coffeeMug | 3",
+  "The Announcement | We save time starting today. | newsStudio | spaJune | 2.5",
+  "The Team Waits | Who made the coffee? | livingroom | spaGrant, spaJune | 3",
+  "The Punchline | The machine takes the break now. | kitchenTable | spaGrant, coffeeMug | 3",
 ].join("\n");
 
 function formatDuration(frames: number): string {
   const sec = frames / FPS;
-  return `${sec.toFixed(1).replace(".", ",")} s`;
+  return `${sec.toFixed(1)} s`;
 }
 
 export function ShortsOverview({ onNavigate }: { onNavigate: (path: string) => void }) {
@@ -49,7 +49,7 @@ export function ShortsOverview({ onNavigate }: { onNavigate: (path: string) => v
       setProjects(projs);
       setCustomCount(chars.length);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Projekte konnten nicht geladen werden.");
+      setError(err instanceof Error ? err.message : "Could not load projects.");
     } finally {
       setLoading(false);
     }
@@ -65,14 +65,14 @@ export function ShortsOverview({ onNavigate }: { onNavigate: (path: string) => v
     setCreateError(null);
     setCreating(true);
     try {
-      const ep: Episode = fromScript(newTitle || "Neuer Short", newScript);
+      const ep: Episode = fromScript(newTitle || "New Short", newScript);
       await studioApi.saveProject(ep);
       setShowCreate(false);
       setNewTitle("");
       setNewScript("");
       onNavigate(`/studio/editor/${ep.id}`);
     } catch (err) {
-      setCreateError(err instanceof Error ? err.message : "Konnte Short nicht erstellen.");
+      setCreateError(err instanceof Error ? err.message : "Could not create short.");
     } finally {
       setCreating(false);
     }
@@ -84,32 +84,32 @@ export function ShortsOverview({ onNavigate }: { onNavigate: (path: string) => v
       const copy: Episode = {
         ...structuredClone(source),
         id: uid(),
-        title: `${source.title.slice(0, 86)} · Kopie`,
+        title: `${source.title.slice(0, 86)} · Copy`,
       };
       await studioApi.saveProject(copy);
       await load();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Kopie fehlgeschlagen.");
+      setError(err instanceof Error ? err.message : "Could not duplicate short.");
     }
   }
 
   async function handleArchive(id: string, title: string) {
-    if (!window.confirm(`„${title}“ ins Archiv verschieben?`)) return;
+    if (!window.confirm(`Archive “${title}”?`)) return;
     try {
       await studioApi.archiveProject(id);
       await load();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Archivieren fehlgeschlagen.");
+      setError(err instanceof Error ? err.message : "Could not archive short.");
     }
   }
 
   async function handleStartPilotCopy() {
     try {
-      const ep: Episode = { ...pilot(), id: uid(), title: "Die letzte Pommes · Kopie" };
+      const ep: Episode = { ...pilot(), id: uid(), title: "The Last Fry · Copy" };
       await studioApi.saveProject(ep);
       onNavigate(`/studio/editor/${ep.id}`);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Konnte Pilotkopie nicht anlegen.");
+      setError(err instanceof Error ? err.message : "Could not copy pilot episode.");
     }
   }
 
@@ -120,7 +120,7 @@ export function ShortsOverview({ onNavigate }: { onNavigate: (path: string) => v
       actions={
         <button type="button" className="lumo-btn lumo-btn-solid" onClick={() => setShowCreate(true)}>
           <Plus size={15} aria-hidden="true" />
-          <span>Neuer Short</span>
+          <span>New Short</span>
         </button>
       }
     >
@@ -129,10 +129,10 @@ export function ShortsOverview({ onNavigate }: { onNavigate: (path: string) => v
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
           <div>
             <span className="landing-eyebrow">Lumo Paper-Cutout Studio</span>
-            <h1 className="mt-1.5 text-3xl font-semibold tracking-tight">Deine Shorts</h1>
+            <h1 className="mt-1.5 text-3xl font-semibold tracking-tight">Your Shorts</h1>
             <p className="mt-1.5 text-sm text-ink-muted">
-              Ein fester 9:16-Hausstil — verwalte Episoden, öffne den PixiJS-Editor oder gestalte neue Figuren für
-              deinen Cast.
+              One fixed 9:16 house style — manage episodes, open the PixiJS editor, or design custom characters for
+              your cast.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
@@ -142,11 +142,11 @@ export function ShortsOverview({ onNavigate }: { onNavigate: (path: string) => v
               onClick={() => onNavigate("/studio/characters")}
             >
               <Users size={15} aria-hidden="true" />
-              <span>Figuren ({customCount} eigene)</span>
+              <span>Characters ({customCount} custom)</span>
             </button>
             <button type="button" className="lumo-btn" onClick={handleStartPilotCopy}>
               <Sparkles size={15} aria-hidden="true" />
-              <span>Pommes-Vorlage kopieren</span>
+              <span>Copy Last Fry Template</span>
             </button>
           </div>
         </div>
@@ -158,7 +158,7 @@ export function ShortsOverview({ onNavigate }: { onNavigate: (path: string) => v
         )}
 
         {/* Shorts Grid */}
-        <section className="mt-7" aria-label="Gespeicherte Shorts">
+        <section className="mt-7" aria-label="Saved shorts">
           {loading ? (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {[1, 2, 3].map((n) => (
@@ -177,9 +177,9 @@ export function ShortsOverview({ onNavigate }: { onNavigate: (path: string) => v
                   <Plus size={22} aria-hidden="true" />
                 </span>
                 <div>
-                  <div className="text-base font-semibold text-ink">Neuen Short anlegen</div>
+                  <div className="text-base font-semibold text-ink">Create a new short</div>
                   <p className="mt-1 max-w-[26ch] text-xs leading-relaxed text-ink-muted">
-                    Leer starten oder Szenen direkt per Skriptzeilen importieren.
+                    Start blank or import scenes directly from plain script lines.
                   </p>
                 </div>
               </button>
@@ -220,7 +220,7 @@ export function ShortsOverview({ onNavigate }: { onNavigate: (path: string) => v
                         )}
                       </div>
                       <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-md bg-canvas/85 px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-ink backdrop-blur-sm">
-                        Öffnen <ArrowUpRight size={12} aria-hidden="true" />
+                        Open <ArrowUpRight size={12} aria-hidden="true" />
                       </span>
                     </a>
 
@@ -230,7 +230,7 @@ export function ShortsOverview({ onNavigate }: { onNavigate: (path: string) => v
                         <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-ink-muted">
                           <span className="inline-flex items-center gap-1">
                             <Layers size={13} aria-hidden="true" />
-                            {proj.count} {proj.count === 1 ? "Szene" : "Szenen"}
+                            {proj.count} {proj.count === 1 ? "scene" : "scenes"}
                           </span>
                           <span className="inline-flex items-center gap-1">
                             <Clock size={13} aria-hidden="true" />
@@ -245,14 +245,14 @@ export function ShortsOverview({ onNavigate }: { onNavigate: (path: string) => v
                           className="lumo-btn lumo-btn-solid !min-h-[30px] !px-3 !text-xs"
                           onClick={() => onNavigate(`/studio/editor/${proj.id}`)}
                         >
-                          Im Editor öffnen
+                          Open in Editor
                         </button>
                         <div className="flex items-center gap-1">
                           <button
                             type="button"
                             className="lumo-btn lumo-btn-quiet lumo-btn-icon !h-[30px] !w-[30px]"
-                            title="Duplizieren"
-                            aria-label={`${proj.title} duplizieren`}
+                            title="Duplicate"
+                            aria-label={`Duplicate ${proj.title}`}
                             onClick={() => handleDuplicate(proj.id)}
                           >
                             <Copy size={14} aria-hidden="true" />
@@ -260,8 +260,8 @@ export function ShortsOverview({ onNavigate }: { onNavigate: (path: string) => v
                           <button
                             type="button"
                             className="lumo-btn lumo-btn-quiet lumo-btn-icon !h-[30px] !w-[30px] hover:!text-red-400"
-                            title="Archivieren"
-                            aria-label={`${proj.title} archivieren`}
+                            title="Archive"
+                            aria-label={`Archive ${proj.title}`}
                             onClick={() => handleArchive(proj.id, proj.title)}
                           >
                             <Archive size={14} aria-hidden="true" />
@@ -288,12 +288,12 @@ export function ShortsOverview({ onNavigate }: { onNavigate: (path: string) => v
           <div className="studio-card w-full max-w-lg p-6 shadow-2xl">
             <div className="flex items-center justify-between gap-2 border-b border-line pb-3">
               <h2 id="create-short-title" className="m-0 text-lg font-semibold">
-                Neuen Short erstellen
+                Create a new short
               </h2>
               <button
                 type="button"
                 className="lumo-btn lumo-btn-quiet lumo-btn-icon"
-                aria-label="Schließen"
+                aria-label="Close"
                 onClick={() => setShowCreate(false)}
               >
                 <X size={16} aria-hidden="true" />
@@ -302,12 +302,12 @@ export function ShortsOverview({ onNavigate }: { onNavigate: (path: string) => v
 
             <form onSubmit={handleCreate} className="mt-4 grid gap-4">
               <label className="grid gap-1.5 text-xs font-medium text-ink-secondary">
-                Titel
+                Title
                 <input
                   type="text"
                   className="studio-input"
                   maxLength={100}
-                  placeholder="z. B. Die Kaffeepause"
+                  placeholder="e.g. The Coffee Break"
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
                   autoFocus
@@ -315,19 +315,19 @@ export function ShortsOverview({ onNavigate }: { onNavigate: (path: string) => v
               </label>
 
               <label className="grid gap-1.5 text-xs font-medium text-ink-secondary">
-                Szenenliste (optional — eine Zeile pro Szene)
+                Scene list (optional — one line per scene)
                 <textarea
                   rows={6}
                   className="studio-input font-mono text-xs leading-relaxed"
-                  placeholder="Handlung | Bildtext | Kulisse | Figuren | Sekunden"
+                  placeholder="Action | Caption | Set ID | Characters | Seconds"
                   value={newScript}
                   onChange={(e) => setNewScript(e.target.value)}
                 />
               </label>
 
               <p className="m-0 text-xs text-ink-muted">
-                Leer lassen startet mit einer frischen Szene im Wohnzimmer. Mit{" "}
-                <code>|</code> trennst du Handlung, Untertitel, Kulissen-ID, Figuren und Dauer in Sekunden.
+                Leave empty to start with a blank living room scene. Separate action, caption, set ID, characters, and
+                duration in seconds with <code>|</code>.
               </p>
 
               {createError && (
@@ -339,18 +339,18 @@ export function ShortsOverview({ onNavigate }: { onNavigate: (path: string) => v
                   type="button"
                   className="lumo-btn"
                   onClick={() => {
-                    setNewTitle("Die Kaffeepause");
+                    setNewTitle("The Coffee Break");
                     setNewScript(EXAMPLE_SCRIPT);
                   }}
                 >
-                  Beispiel einsetzen
+                  Insert Example
                 </button>
                 <div className="flex gap-2">
                   <button type="button" className="lumo-btn" onClick={() => setShowCreate(false)}>
-                    Abbrechen
+                    Cancel
                   </button>
                   <button type="submit" disabled={creating} className="lumo-btn lumo-btn-solid">
-                    {creating ? "Erstelle…" : "Short anlegen"}
+                    {creating ? "Creating…" : "Create Short"}
                   </button>
                 </div>
               </div>

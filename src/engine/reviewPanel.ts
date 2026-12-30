@@ -7,16 +7,16 @@ export function reviewPanel(p: Episode, index: number, pause: () => void, change
   const cast = shot.layers.filter(l => l.type === 'cast').map(l => l.name)
   const panel = el('quick')
   panel.innerHTML = `
-    <div class="qtitle"><small>Szene ${String(index+1).padStart(2,'0')} / ${p.scenes.length}</small>
+    <div class="qtitle"><small>Scene ${String(index+1).padStart(2,'0')} / ${p.scenes.length}</small>
       <h2>${esc(shot.name)}</h2><p>${esc(cast.join(' · '))}</p></div>
-    <section><label>Untertitel<textarea id="subtitle" maxlength="150" rows="2"></textarea></label>
-    ${shot.sound ? '<p>Ton bleibt unverändert.</p>' : ''}
-    <label>Kulisse<select id="location">${sets.map(a => '<option value="'+esc(a.id)+'">'+esc(label(a))+'</option>').join('')}</select></label>
-    <label>Bewegung<select id="pacing"><option value="">Original</option><option value="cutout">Cutout</option><option value="smooth">Flüssig</option></select></label>
-    <button id="everywhere">Auf alle Szenen anwenden</button></section>
-    <section><label>Regieauftrag<textarea id="direction" rows="2" maxlength="1200" placeholder="Was soll sich ändern?"></textarea></label>
-    <p>Erstellt eine lokale Kopie für den Agentenchat.</p>
-    <button id="brief">Auftrag kopieren</button><textarea id="manualBrief" aria-label="Auftrag zum Kopieren" readonly hidden></textarea></section>`
+    <section><label>Caption<textarea id="subtitle" maxlength="150" rows="2"></textarea></label>
+    ${shot.sound ? '<p>Audio remains unchanged.</p>' : ''}
+    <label>Set<select id="location">${sets.map(a => '<option value="'+esc(a.id)+'">'+esc(label(a))+'</option>').join('')}</select></label>
+    <label>Motion Style<select id="pacing"><option value="">Original</option><option value="cutout">Cutout</option><option value="smooth">Smooth</option></select></label>
+    <button id="everywhere">Apply to all scenes</button></section>
+    <section><label>Director Brief<textarea id="direction" rows="2" maxlength="1200" placeholder="What should change?"></textarea></label>
+    <p>Creates a local copy for agent chat.</p>
+    <button id="brief">Copy Brief</button><textarea id="manualBrief" aria-label="Brief to copy" readonly hidden></textarea></section>`
   input('location').value = shot.set
   input('pacing').value = shot.pacing ?? ''
   input('subtitle').value = shot.caption
@@ -44,27 +44,27 @@ export function reviewPanel(p: Episode, index: number, pause: () => void, change
       if (shot.pacing) s.pacing = shot.pacing
       else delete s.pacing
     }
-    notify('Bewegung für alle Szenen übernommen')
+    notify('Motion style applied to all scenes')
   })
   el('brief').onclick = async () => {
     const request = shot.direction?.trim()
-    if (!request) return notify('Trage zuerst einen Regieauftrag ein.')
+    if (!request) return notify('Enter a director brief first.')
     const button = el('brief') as HTMLButtonElement
     const manual = el('manualBrief') as HTMLTextAreaElement
     button.disabled = true
     manual.hidden = true
     try {
       const { path } = await api('brief?id=' + p.id, p)
-      const brief = `Lumo V2 · ${p.title}\nProjektkopie ${path} · Szene ${index+1} (${shot.id})\nErstelle eine editierbare Variante als neues V2-Projekt. Ändere nur diese Szene.\n${request}`
+      const brief = `Lumo V2 · ${p.title}\nProject copy ${path} · Scene ${index+1} (${shot.id})\nCreate an editable variant as a new V2 project. Change only this scene.\n${request}`
       if (!button.isConnected) return
       try {
         await navigator.clipboard.writeText(brief)
-        notify('Auftrag mit Projektpfad kopiert')
+        notify('Brief copied with project path')
       } catch {
         manual.hidden = false
         manual.value = brief
         manual.select()
-        notify('Auftrag markiert. Bitte manuell kopieren.')
+        notify('Brief selected. Please copy manually.')
       }
     } catch (error) {
       notify(String(error))
