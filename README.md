@@ -11,7 +11,7 @@
 
 Design articulated 4-view paper-cutout characters, direct scenes on a 9:16 PixiJS stage, author episodes via UI or plain JSON/scripts, and render crisp **1080×1920 · 30 fps H.264 MP4** videos locally with headless Chromium and FFmpeg.
 
-![Lumo Shorts Landing Page](docs/images/landing.png)
+![Lumo Shorts Landing Page](docs/images/01-landing.png)
 
 ---
 
@@ -43,19 +43,19 @@ flowchart LR
 
 Manage local episodes, create new shorts from scratch or via script import, duplicate starter templates, archive drafts, and jump straight into the editor.
 
-![Shorts Studio Overview](docs/images/shorts-overview.png)
+![Shorts Studio Overview](docs/images/02-shorts-studio.png)
 
 ### Paper-Cutout Character Studio (`/studio/characters`)
 
 Build original characters in the fixed Lumo style — body type (adult/kid), eye style, skin tone, 8 hairstyles, beards, glasses, headwear, outfits, and custom color palettes. Every character automatically ships with **4 articulated views** (`front`, `three-quarter`, `side`, `back`), **9 expressions**, **7 lip-sync mouth shapes**, blink overlays, and movable pupils.
 
-![Character Studio](docs/images/character-studio.png)
+![Character Studio](docs/images/03-character-builder.png)
 
 ### 9:16 PixiJS Shorts Editor (`/studio/editor/:id`)
 
 Direct shots frame by frame with keyframe interpolation (`smooth`, `linear`, `hold`), joint controls (head, torso, shoulders, elbows, hands, hips, knees, ankles), cross-layer prop attachments, camera zoom/pan, gesture presets, captions, and one-click local MP4 export.
 
-![Shorts Editor](docs/images/shorts-editor.png)
+![Shorts Editor](docs/images/04-shorts-editor.png)
 
 ---
 

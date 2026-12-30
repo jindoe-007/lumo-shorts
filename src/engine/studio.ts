@@ -383,7 +383,7 @@ export async function studio(renderer: Awaited<ReturnType<typeof engine>>, initi
   }
   function strip() {
     const n = total(p)
-    el('runtime').textContent = p.scenes.length + '  ·  ' + (n / FPS).toFixed(1).replace('.', ',') + ' s'
+    el('runtime').textContent = p.scenes.length + '  ·  ' + (n / FPS).toFixed(1) + ' s'
     const scale = Math.max(reviewing ? 0 : 2.35, (el('rail').clientWidth - 6) / n)
     el('strip').style.width = n * scale + 6 + 'px'
     range.max = String(n - 1)
@@ -405,7 +405,7 @@ export async function studio(renderer: Awaited<ReturnType<typeof engine>>, initi
           '<small>' +
           pad(i + 1) +
           ' · ' +
-          (s.frames / FPS).toFixed(2).replace('.', ',') +
+          (s.frames / FPS).toFixed(2) +
           ' s' + (s.direction ? ' · Brief' : '') + '</small></span><em title="Drag duration"></em></button>',
       )
       .join('')
@@ -467,7 +467,7 @@ export async function studio(renderer: Awaited<ReturnType<typeof engine>>, initi
     handle.onpointermove = (ev) => {
       s.frames = clamp(original + Math.round(((ev.clientX - e.clientX) * original) / width), 1, 1800)
       b.style.width = (width * s.frames) / original + 'px'
-      b.querySelector('small')!.textContent = (s.frames / FPS).toFixed(2).replace('.', ',') + ' s'
+      b.querySelector('small')!.textContent = (s.frames / FPS).toFixed(2) + ' s'
     }
     handle.onpointercancel = handle.onpointerup = () => {
       const duration = s.frames
