@@ -1,0 +1,748 @@
+[
+  {
+    "id": "kit",
+    "type": "cast",
+    "name": "Kit",
+    "floor": 780,
+    "front": false,
+    "views": [
+      "back",
+      "side",
+      "three-quarter",
+      "front"
+    ]
+  },
+  {
+    "id": "linQiao",
+    "type": "cast",
+    "name": "Lin Qiao",
+    "floor": 780,
+    "front": false,
+    "views": [
+      "front",
+      "three-quarter",
+      "side",
+      "back"
+    ]
+  },
+  {
+    "id": "spaGrant",
+    "type": "cast",
+    "name": "Grant",
+    "floor": 780,
+    "front": false,
+    "views": [
+      "front",
+      "three-quarter",
+      "side",
+      "back"
+    ]
+  },
+  {
+    "id": "spaJune",
+    "type": "cast",
+    "name": "June",
+    "floor": 780,
+    "front": false,
+    "views": [
+      "front",
+      "three-quarter",
+      "side",
+      "back"
+    ]
+  },
+  {
+    "id": "spaMika",
+    "type": "cast",
+    "name": "Mika",
+    "floor": 780,
+    "front": false,
+    "views": [
+      "front",
+      "three-quarter",
+      "side",
+      "back"
+    ]
+  },
+  {
+    "id": "stenz",
+    "type": "cast",
+    "name": "Stenz",
+    "floor": 780,
+    "front": false,
+    "views": [
+      "front",
+      "three-quarter",
+      "side",
+      "back"
+    ]
+  },
+  {
+    "id": "lumoAlex",
+    "type": "cast",
+    "name": "Alex",
+    "floor": 780,
+    "front": false,
+    "views": [
+      "front",
+      "three-quarter",
+      "side",
+      "back"
+    ]
+  },
+  {
+    "id": "lumoMaya",
+    "type": "cast",
+    "name": "Maya",
+    "floor": 780,
+    "front": false,
+    "views": [
+      "front",
+      "three-quarter",
+      "side",
+      "back"
+    ]
+  },
+  {
+    "id": "lumoNico",
+    "type": "cast",
+    "name": "Nico",
+    "floor": 780,
+    "front": false,
+    "views": [
+      "front",
+      "three-quarter",
+      "side",
+      "back"
+    ]
+  },
+  {
+    "id": "lumoSara",
+    "type": "cast",
+    "name": "Sara",
+    "floor": 780,
+    "front": false,
+    "views": [
+      "front",
+      "three-quarter",
+      "side",
+      "back"
+    ]
+  },
+  {
+    "id": "arenaTunnel",
+    "type": "sets",
+    "name": "Arena tunnel",
+    "floor": 780,
+    "front": true,
+    "views": []
+  },
+  {
+    "id": "bahnhof",
+    "type": "sets",
+    "name": "Train station (S-Bahn platform)",
+    "floor": 780,
+    "front": true,
+    "views": []
+  },
+  {
+    "id": "bedroom",
+    "type": "sets",
+    "name": "Bedroom",
+    "floor": 760,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "boardingOffice",
+    "type": "sets",
+    "name": "Orbital Boarding Office",
+    "floor": 756,
+    "front": true,
+    "views": []
+  },
+  {
+    "id": "boxingRing",
+    "type": "sets",
+    "name": "Boxing ring",
+    "floor": 780,
+    "front": true,
+    "views": []
+  },
+  {
+    "id": "chipBoardroom",
+    "type": "sets",
+    "name": "Chip Company Boardroom",
+    "floor": 759,
+    "front": true,
+    "views": []
+  },
+  {
+    "id": "chipControlRoom",
+    "type": "sets",
+    "name": "Operations Control Room",
+    "floor": 759,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "chipDemoLab",
+    "type": "sets",
+    "name": "Chip Demonstration Lab",
+    "floor": 759,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "chipServiceHall",
+    "type": "sets",
+    "name": "Chip Lab Service Hall",
+    "floor": 759,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "doenerladen",
+    "type": "sets",
+    "name": "Döner shop",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "flightControl",
+    "type": "sets",
+    "name": "Starship Flight Control",
+    "floor": 765,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "gym",
+    "type": "sets",
+    "name": "Gym (McFit)",
+    "floor": 780,
+    "front": true,
+    "views": []
+  },
+  {
+    "id": "hafencity",
+    "type": "sets",
+    "name": "HafenCity / Westfield",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "kitchenTable",
+    "type": "sets",
+    "name": "Kitchen Table",
+    "floor": 769,
+    "front": true,
+    "views": []
+  },
+  {
+    "id": "livingroom",
+    "type": "sets",
+    "name": "Living room",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "madeira",
+    "type": "sets",
+    "name": "Madeira (Pico do Arieiro)",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "newsStudio",
+    "type": "sets",
+    "name": "TV news studio",
+    "floor": 780,
+    "front": true,
+    "views": []
+  },
+  {
+    "id": "ovalOffice",
+    "type": "sets",
+    "name": "Oval Office (desk)",
+    "floor": 780,
+    "front": true,
+    "views": []
+  },
+  {
+    "id": "paperApron",
+    "type": "sets",
+    "name": "Orbital Transit · Shuttle Apron",
+    "floor": 756,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "paperCorridor",
+    "type": "sets",
+    "name": "Orbital Transit · Crew Corridor",
+    "floor": 756,
+    "front": true,
+    "views": []
+  },
+  {
+    "id": "paperExterior",
+    "type": "sets",
+    "name": "Orbital Transit · Street Entrance",
+    "floor": 756,
+    "front": true,
+    "views": []
+  },
+  {
+    "id": "paperTerminal",
+    "type": "sets",
+    "name": "Orbital Transit · Passenger Terminal",
+    "floor": 756,
+    "front": true,
+    "views": []
+  },
+  {
+    "id": "park",
+    "type": "sets",
+    "name": "City park",
+    "floor": 780,
+    "front": true,
+    "views": []
+  },
+  {
+    "id": "ringside",
+    "type": "sets",
+    "name": "Ringside betting booth",
+    "floor": 780,
+    "front": true,
+    "views": []
+  },
+  {
+    "id": "showroom",
+    "type": "sets",
+    "name": "Stillwater Showroom",
+    "floor": 648,
+    "front": true,
+    "views": []
+  },
+  {
+    "id": "spaStaffWashroom",
+    "type": "sets",
+    "name": "Staff Washroom",
+    "floor": 750,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "spaTreatment",
+    "type": "sets",
+    "name": "Day Spa",
+    "floor": 745,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "spaeti",
+    "type": "sets",
+    "name": "Late-night corner shop",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "starshipHangar",
+    "type": "sets",
+    "name": "Starship Hangar",
+    "floor": 765,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "stpauli",
+    "type": "sets",
+    "name": "St. Pauli (Santa Pauli district)",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "unSummit",
+    "type": "sets",
+    "name": "UN summit (conference hall)",
+    "floor": 780,
+    "front": true,
+    "views": []
+  },
+  {
+    "id": "chipsBag",
+    "type": "props",
+    "name": "chipsBag",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "smartphone",
+    "type": "props",
+    "name": "smartphone",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "coffeeMug",
+    "type": "props",
+    "name": "coffeeMug",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "alarmClock",
+    "type": "props",
+    "name": "alarmClock",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "laptop",
+    "type": "props",
+    "name": "laptop",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "microphone",
+    "type": "props",
+    "name": "microphone",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "pizzaSlice",
+    "type": "props",
+    "name": "pizzaSlice",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "briefcase",
+    "type": "props",
+    "name": "briefcase",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "gameController",
+    "type": "props",
+    "name": "gameController",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "megaphone",
+    "type": "props",
+    "name": "megaphone",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "paperNote",
+    "type": "props",
+    "name": "paperNote",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "rosegoldCroissant",
+    "type": "props",
+    "name": "rosegoldCroissant",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "westfieldBag",
+    "type": "props",
+    "name": "westfieldBag",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "bikeBottle",
+    "type": "props",
+    "name": "bikeBottle",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "bikeHelmet",
+    "type": "props",
+    "name": "bikeHelmet",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "doenerKebab",
+    "type": "props",
+    "name": "doenerKebab",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "biftekiPlate",
+    "type": "props",
+    "name": "biftekiPlate",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "football",
+    "type": "props",
+    "name": "football",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "goldCoin",
+    "type": "props",
+    "name": "goldCoin",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "cashBundle",
+    "type": "props",
+    "name": "cashBundle",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "creditCard",
+    "type": "props",
+    "name": "creditCard",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "icedCoffee",
+    "type": "props",
+    "name": "icedCoffee",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "proteinShaker",
+    "type": "props",
+    "name": "proteinShaker",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "dumbbell",
+    "type": "props",
+    "name": "dumbbell",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "hikingPole",
+    "type": "props",
+    "name": "hikingPole",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "hikingMap",
+    "type": "props",
+    "name": "hikingMap",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "kiezBeer",
+    "type": "props",
+    "name": "kiezBeer",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "cigarette",
+    "type": "props",
+    "name": "cigarette",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "duerum",
+    "type": "props",
+    "name": "duerum",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "shotGlass",
+    "type": "props",
+    "name": "shotGlass",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "trainTicket",
+    "type": "props",
+    "name": "trainTicket",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "coffeeCup",
+    "type": "props",
+    "name": "coffeeCup",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "bambuStick",
+    "type": "props",
+    "name": "bambuStick",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "redButton",
+    "type": "props",
+    "name": "redButton",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "greasyBurger",
+    "type": "props",
+    "name": "greasyBurger",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "miniRocket",
+    "type": "props",
+    "name": "miniRocket",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "vodkaBottle",
+    "type": "props",
+    "name": "vodkaBottle",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "newspaper",
+    "type": "props",
+    "name": "newspaper",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "releaseButton",
+    "type": "props",
+    "name": "releaseButton",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "oversizedController",
+    "type": "props",
+    "name": "oversizedController",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "longElectricGuitar",
+    "type": "props",
+    "name": "longElectricGuitar",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "vintageMicrophone",
+    "type": "props",
+    "name": "vintageMicrophone",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "oversizedTennisRacket",
+    "type": "props",
+    "name": "oversizedTennisRacket",
+    "floor": 780,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "firstClass",
+    "name": "First Class",
+    "type": "sets",
+    "floor": 790,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "skyDog",
+    "name": "Buddy",
+    "type": "props",
+    "floor": 790,
+    "front": false,
+    "views": []
+  },
+  {
+    "id": "stepWatch",
+    "name": "Step watch",
+    "type": "props",
+    "floor": 790,
+    "front": false,
+    "views": []
+  }
+]

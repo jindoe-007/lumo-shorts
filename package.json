@@ -1,0 +1,38 @@
+{
+  "name": "lumo-shorts",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "VITE_CONFIG_NATIVE_IGNORE_WARNING=true vite --host 127.0.0.1 --port 5174",
+    "preview": "VITE_CONFIG_NATIVE_IGNORE_WARNING=true vite preview --host 127.0.0.1 --port 5174",
+    "build": "VITE_CONFIG_NATIVE_IGNORE_WARNING=true tsc --noEmit && VITE_CONFIG_NATIVE_IGNORE_WARNING=true vite build",
+    "check": "tsc --noEmit",
+    "test": "VITE_CONFIG_NATIVE_IGNORE_WARNING=true vitest run --exclude '**/.voice/**'",
+    "render": "node scripts/render.mjs",
+    "verify": "node scripts/render.mjs --verify",
+    "voice:install": "bash scripts/voice-install.sh",
+    "voice": "bash scripts/voice-server.sh"
+  },
+  "dependencies": {
+    "lucide-react": "^1.34.0",
+    "pixi.js": "8.23.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.0",
+    "@types/node": "22.20.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "playwright-core": "^1.55.0",
+    "tailwindcss": "4.3.0",
+    "typescript": "6.0.3",
+    "vite": "8.2.2",
+    "vitest": "^3.2.4"
+  }
+}

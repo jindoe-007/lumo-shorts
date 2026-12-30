@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 540 960">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#2372c5"/><stop offset="1" stop-color="#aee5fb"/></linearGradient><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#ddd4c6"/><stop offset="1" stop-color="#afa6a5"/></linearGradient></defs>
+<path fill="url(#wall)" d="M0 0H540V960H0z"/>
+<path fill="#343a59" d="M0 0H540V96L0 132z"/><path fill="#ffc561" d="M0 129L540 93V103L0 140z"/>
+<path stroke="#998f90" stroke-width="3" d="M60 140V670M516 104V670"/>
+<rect x="260" y="152" width="236" height="380" rx="111" fill="#f3eadc"/>
+<rect x="269" y="161" width="220" height="357" rx="108" fill="#777682"/>
+<rect x="284" y="181" width="190" height="318" rx="95" fill="url(#sky)"/>
+<path fill="#fff" d="M284 350Q300 327 326 341Q354 289 395 332Q423 315 433 343Q460 326 474 348V405Q474 490 383 499Q284 499 284 405z"/>
+<path fill="#acc6df" d="M284 379L458 297L474 299V334L284 421z"/>
+<path fill="#e85635" d="M448 302L473 261V321Z"/>
+<path fill="#777687" d="M0 621H540V960H0z"/>
+<rect x="-45" y="204" width="309" height="590" rx="60" fill="#182939"/>
+<rect x="-25" y="213" width="270" height="515" rx="45" fill="#115069"/>
+<path d="M12 224H220L207 344Q121 357 19 338Z" fill="#f5f2e7"/>
+<text font-family="Arial" font-weight="bold" letter-spacing="3" font-size="16" fill="#16485b" x="48" y="267">FIRST CLASS</text>
+<path fill="#092939" d="M0 703Q220 652 411 686L437 960H0z"/>
+<rect x="0" y="687" width="429" height="139" rx="48" fill="#0c4056"/>
+<path fill="#103348" d="M0 751H540V960H0z"/><path fill="#eba955" d="M0 806H540V812H0z"/>
+<path fill="#ffeac8" d="M0 740H540V784H0z"/>
+</svg>

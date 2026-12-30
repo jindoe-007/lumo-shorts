@@ -1,0 +1,1477 @@
+{
+  "id": "frequent-walker-cutout",
+  "version": 2,
+  "title": "Grant & Stenz · Frequent Walker · Cutout",
+  "scenes": [
+    {
+      "id": "scene0",
+      "name": "Personal best",
+      "note": "10,000 steps! Before breakfast!",
+      "caption": "10,000 steps! Before breakfast!",
+      "frames": 116,
+      "set": "park",
+      "zoom": 1,
+      "endZoom": 1,
+      "cx": 270,
+      "cy": 480,
+      "foreground": false,
+      "start": 0,
+      "span": 0,
+      "layers": [
+        {
+          "id": "walker0",
+          "type": "cast",
+          "asset": "spaGrant",
+          "name": "Oz",
+          "x": 137,
+          "y": 777,
+          "size": 420,
+          "dx": 0,
+          "dy": 0,
+          "rotation": 0,
+          "flip": false,
+          "mood": "happy",
+          "mouth": "closed",
+          "view": "front",
+          "gaze": 6,
+          "pose": "idle",
+          "motion": "still",
+          "colors": {},
+          "autoBlink": false,
+          "keys": [
+            {
+              "at": 0,
+              "ease": "hold",
+              "v": {
+                "head": 0,
+                "lift": 0,
+                "gaze": 6,
+                "gazeY": 8,
+                "shoulderL": 0,
+                "shoulderR": -29,
+                "elbowR": -81,
+                "mouth": "smile",
+                "mood": "smug"
+              }
+            },
+            {
+              "at": 9,
+              "ease": "hold",
+              "v": {
+                "mouth": "wideOpen",
+                "gazeY": 0,
+                "head": -5,
+                "shoulderR": -53,
+                "elbowR": -98
+              }
+            },
+            {
+              "at": 18,
+              "ease": "hold",
+              "v": {
+                "mouth": "closed"
+              }
+            },
+            {
+              "at": 24,
+              "ease": "hold",
+              "v": {
+                "mouth": "wideOpen"
+              }
+            },
+            {
+              "at": 30,
+              "ease": "hold",
+              "v": {
+                "mouth": "smallO"
+              }
+            },
+            {
+              "at": 36,
+              "ease": "hold",
+              "v": {
+                "mouth": "wideOpen"
+              }
+            },
+            {
+              "at": 42,
+              "ease": "hold",
+              "v": {
+                "mouth": "closed"
+              }
+            },
+            {
+              "at": 48,
+              "ease": "hold",
+              "v": {
+                "mouth": "smile",
+                "lift": -10,
+                "shoulderL": 129,
+                "mood": "happy"
+              }
+            },
+            {
+              "at": 51,
+              "ease": "hold",
+              "v": {
+                "mouth": "wideOpen",
+                "lift": 0,
+                "head": 0
+              }
+            },
+            {
+              "at": 57,
+              "ease": "hold",
+              "v": {
+                "mouth": "smile"
+              }
+            },
+            {
+              "at": 66,
+              "ease": "hold",
+              "v": {
+                "mouth": "closed"
+              }
+            },
+            {
+              "at": 75,
+              "ease": "hold",
+              "v": {
+                "mouth": "smile",
+                "shoulderL": 0,
+                "mood": "smug"
+              }
+            },
+            {
+              "at": 78,
+              "ease": "hold",
+              "v": {
+                "mouth": "smallO"
+              }
+            },
+            {
+              "at": 84,
+              "ease": "hold",
+              "v": {
+                "mouth": "closed"
+              }
+            },
+            {
+              "at": 87,
+              "ease": "hold",
+              "v": {
+                "mouth": "wideOpen"
+              }
+            },
+            {
+              "at": 93,
+              "ease": "hold",
+              "v": {
+                "mouth": "smile"
+              }
+            },
+            {
+              "at": 96,
+              "ease": "hold",
+              "v": {
+                "mouth": "wideOpen"
+              }
+            },
+            {
+              "at": 102,
+              "ease": "hold",
+              "v": {
+                "mouth": "smile"
+              }
+            }
+          ],
+          "compact": true,
+          "shoulderR": -40,
+          "elbowR": -85,
+          "cadence": 10
+        },
+        {
+          "id": "stenz0",
+          "type": "cast",
+          "asset": "stenz",
+          "name": "Stenz",
+          "x": 402,
+          "y": 777,
+          "size": 417,
+          "dx": 0,
+          "dy": 0,
+          "rotation": 0,
+          "flip": true,
+          "mood": "tired",
+          "mouth": "closed",
+          "view": "front",
+          "gaze": 6,
+          "pose": "idle",
+          "motion": "still",
+          "colors": {},
+          "autoBlink": false,
+          "keys": [
+            {
+              "at": 0,
+              "ease": "hold",
+              "v": {
+                "head": 0,
+                "lift": 0,
+                "gaze": 6,
+                "gazeY": 0,
+                "shoulderL": 0,
+                "shoulderR": 0,
+                "elbowR": 0
+              }
+            },
+            {
+              "at": 57,
+              "ease": "hold",
+              "v": {
+                "gazeY": 9
+              }
+            },
+            {
+              "at": 93,
+              "ease": "hold",
+              "v": {
+                "blink": true
+              }
+            },
+            {
+              "at": 96,
+              "ease": "hold",
+              "v": {
+                "blink": false,
+                "gazeY": 0
+              }
+            }
+          ],
+          "compact": true,
+          "cadence": 10
+        },
+        {
+          "id": "stepWatch0",
+          "type": "props",
+          "asset": "stepWatch",
+          "name": "Step watch",
+          "x": -6,
+          "y": 9,
+          "size": 39,
+          "dx": 0,
+          "dy": 0,
+          "rotation": 0,
+          "flip": false,
+          "mood": "neutral",
+          "mouth": "closed",
+          "view": "front",
+          "gaze": 0,
+          "pose": "idle",
+          "motion": "still",
+          "colors": {},
+          "autoBlink": false,
+          "keys": [],
+          "follow": "walker0",
+          "anchor": "hand-r",
+          "cadence": 10
+        }
+      ],
+      "sound": "step0"
+    },
+    {
+      "id": "scene1",
+      "name": "The skeptic",
+      "note": "Oz, you haven’t moved.",
+      "caption": "Oz, you haven’t moved.",
+      "frames": 62,
+      "set": "park",
+      "zoom": 1.73,
+      "endZoom": 1.73,
+      "cx": 400,
+      "cy": 510,
+      "foreground": false,
+      "start": 0,
+      "span": 0,
+      "layers": [
+        {
+          "id": "stenz1",
+          "type": "cast",
+          "asset": "stenz",
+          "name": "Stenz",
+          "x": 402,
+          "y": 777,
+          "size": 417,
+          "dx": 0,
+          "dy": 0,
+          "rotation": 0,
+          "flip": true,
+          "mood": "annoyed",
+          "mouth": "closed",
+          "view": "front",
+          "gaze": 6,
+          "pose": "idle",
+          "motion": "still",
+          "colors": {},
+          "autoBlink": false,
+          "keys": [
+            {
+              "at": 0,
+              "ease": "hold",
+              "v": {
+                "head": 0,
+                "lift": 0,
+                "gaze": 6,
+                "gazeY": 0,
+                "shoulderL": 0,
+                "shoulderR": 0,
+                "elbowR": 0,
+                "mouth": "closed",
+                "mood": "tired"
+              }
+            },
+            {
+              "at": 4,
+              "ease": "hold",
+              "v": {
+                "mouth": "smallO"
+              }
+            },
+            {
+              "at": 10,
+              "ease": "hold",
+              "v": {
+                "mouth": "wideOpen"
+              }
+            },
+            {
+              "at": 15,
+              "ease": "hold",
+              "v": {
+                "mouth": "closed"
+              }
+            },
+            {
+              "at": 26,
+              "ease": "hold",
+              "v": {
+                "mouth": "smallO",
+                "mood": "annoyed",
+                "head": 5
+              }
+            },
+            {
+              "at": 32,
+              "ease": "hold",
+              "v": {
+                "mouth": "wideOpen"
+              }
+            },
+            {
+              "at": 39,
+              "ease": "hold",
+              "v": {
+                "mouth": "closed"
+              }
+            },
+            {
+              "at": 44,
+              "ease": "hold",
+              "v": {
+                "mouth": "smallO",
+                "shoulderR": -52,
+                "elbowR": -25
+              }
+            },
+            {
+              "at": 52,
+              "ease": "hold",
+              "v": {
+                "mouth": "closed"
+              }
+            }
+          ],
+          "compact": true,
+          "cadence": 10
+        }
+      ],
+      "sound": "step1"
+    },
+    {
+      "id": "scene2",
+      "name": "Life hack",
+      "note": "I put my phone on the dog’s collar.",
+      "caption": "I put my phone on the dog’s collar.",
+      "frames": 80,
+      "set": "park",
+      "zoom": 1.73,
+      "endZoom": 1.73,
+      "cx": 140,
+      "cy": 510,
+      "foreground": false,
+      "start": 0,
+      "span": 0,
+      "layers": [
+        {
+          "id": "walker2",
+          "type": "cast",
+          "asset": "spaGrant",
+          "name": "Oz",
+          "x": 137,
+          "y": 777,
+          "size": 420,
+          "dx": 0,
+          "dy": 0,
+          "rotation": 0,
+          "flip": false,
+          "mood": "smug",
+          "mouth": "closed",
+          "view": "front",
+          "gaze": 6,
+          "pose": "idle",
+          "motion": "still",
+          "colors": {},
+          "autoBlink": false,
+          "keys": [
+            {
+              "at": 0,
+              "ease": "hold",
+              "v": {
+                "head": 0,
+                "lift": 0,
+                "gaze": 6,
+                "gazeY": 0,
+                "shoulderL": 0,
+                "shoulderR": -29,
+                "elbowR": -81,
+                "mouth": "smile"
+              }
+            },
+            {
+              "at": 4,
+              "ease": "hold",
+              "v": {
+                "mouth": "wideOpen"
+              }
+            },
+            {
+              "at": 8,
+              "ease": "hold",
+              "v": {
+                "mouth": "closed"
+              }
+            },
+            {
+              "at": 10,
+              "ease": "hold",
+              "v": {
+                "mouth": "smallO"
+              }
+            },
+            {
+              "at": 14,
+              "ease": "hold",
+              "v": {
+                "mouth": "closed"
+              }
+            },
+            {
+              "at": 16,
+              "ease": "hold",
+              "v": {
+                "mouth": "wideOpen"
+              }
+            },
+            {
+              "at": 22,
+              "ease": "hold",
+              "v": {
+                "mouth": "smile"
+              }
+            },
+            {
+              "at": 24,
+              "ease": "hold",
+              "v": {
+                "shoulderR": -52,
+                "elbowR": -94,
+                "gazeY": 8
+              }
+            },
+            {
+              "at": 25,
+              "ease": "hold",
+              "v": {
+                "mouth": "smallO"
+              }
+            },
+            {
+              "at": 31,
+              "ease": "hold",
+              "v": {
+                "mouth": "closed"
+              }
+            },
+            {
+              "at": 33,
+              "ease": "hold",
+              "v": {
+                "mouth": "wideOpen"
+              }
+            },
+            {
+              "at": 39,
+              "ease": "hold",
+              "v": {
+                "mouth": "closed"
+              }
+            },
+            {
+              "at": 43,
+              "ease": "hold",
+              "v": {
+                "mouth": "smallO",
+                "gazeY": 0,
+                "head": -6
+              }
+            },
+            {
+              "at": 49,
+              "ease": "hold",
+              "v": {
+                "mouth": "smile"
+              }
+            },
+            {
+              "at": 54,
+              "ease": "hold",
+              "v": {
+                "mouth": "closed"
+              }
+            },
+            {
+              "at": 57,
+              "ease": "hold",
+              "v": {
+                "mouth": "wideOpen"
+              }
+            },
+            {
+              "at": 63,
+              "ease": "hold",
+              "v": {
+                "mouth": "smallO"
+              }
+            },
+            {
+              "at": 68,
+              "ease": "hold",
+              "v": {
+                "mouth": "smile"
+              }
+            },
+            {
+              "at": 69,
+              "ease": "hold",
+              "v": {
+                "blink": true
+              }
+            },
+            {
+              "at": 72,
+              "ease": "hold",
+              "v": {
+                "blink": false
+              }
+            }
+          ],
+          "compact": true,
+          "shoulderR": -40,
+          "elbowR": -85,
+          "cadence": 10
+        },
+        {
+          "id": "stepWatch2",
+          "type": "props",
+          "asset": "stepWatch",
+          "name": "Step watch",
+          "x": -6,
+          "y": 9,
+          "size": 39,
+          "dx": 0,
+          "dy": 0,
+          "rotation": 0,
+          "flip": false,
+          "mood": "neutral",
+          "mouth": "closed",
+          "view": "front",
+          "gaze": 0,
+          "pose": "idle",
+          "motion": "still",
+          "colors": {},
+          "autoBlink": false,
+          "keys": [],
+          "follow": "walker2",
+          "anchor": "hand-r",
+          "cadence": 10
+        }
+      ],
+      "sound": "step2"
+    },
+    {
+      "id": "scene3",
+      "name": "Missing dog",
+      "note": "Where’s the dog?",
+      "caption": "Where’s the dog?",
+      "frames": 48,
+      "set": "park",
+      "zoom": 1,
+      "endZoom": 1,
+      "cx": 270,
+      "cy": 480,
+      "foreground": false,
+      "start": 0,
+      "span": 0,
+      "layers": [
+        {
+          "id": "walker3",
+          "type": "cast",
+          "asset": "spaGrant",
+          "name": "Oz",
+          "x": 137,
+          "y": 777,
+          "size": 420,
+          "dx": 0,
+          "dy": 0,
+          "rotation": 0,
+          "flip": false,
+          "mood": "neutral",
+          "mouth": "closed",
+          "view": "front",
+          "gaze": 6,
+          "pose": "idle",
+          "motion": "still",
+          "colors": {},
+          "autoBlink": false,
+          "keys": [
+            {
+              "at": 0,
+              "ease": "hold",
+              "v": {
+                "head": -6,
+                "lift": 0,
+                "gaze": 6,
+                "gazeY": 0,
+                "shoulderL": 0,
+                "shoulderR": -52,
+                "elbowR": -94,
+                "mood": "smug",
+                "mouth": "smile"
+              }
+            },
+            {
+              "at": 30,
+              "ease": "hold",
+              "v": {
+                "blink": true
+              }
+            },
+            {
+              "at": 33,
+              "ease": "hold",
+              "v": {
+                "blink": false,
+                "head": 0,
+                "mouth": "closed",
+                "mood": "worried",
+                "gaze": 0
+              }
+            }
+          ],
+          "compact": true,
+          "shoulderR": -40,
+          "elbowR": -85,
+          "cadence": 10
+        },
+        {
+          "id": "stenz3",
+          "type": "cast",
+          "asset": "stenz",
+          "name": "Stenz",
+          "x": 402,
+          "y": 777,
+          "size": 417,
+          "dx": 0,
+          "dy": 0,
+          "rotation": 0,
+          "flip": true,
+          "mood": "worried",
+          "mouth": "closed",
+          "view": "front",
+          "gaze": 6,
+          "pose": "idle",
+          "motion": "still",
+          "colors": {},
+          "autoBlink": false,
+          "keys": [
+            {
+              "at": 0,
+              "ease": "hold",
+              "v": {
+                "head": 0,
+                "lift": 0,
+                "gaze": 6,
+                "gazeY": 0,
+                "shoulderL": 0,
+                "shoulderR": 0,
+                "elbowR": 0,
+                "mouth": "closed",
+                "mood": "annoyed"
+              }
+            },
+            {
+              "at": 4,
+              "ease": "hold",
+              "v": {
+                "mouth": "smallO"
+              }
+            },
+            {
+              "at": 7,
+              "ease": "hold",
+              "v": {
+                "mouth": "wideOpen"
+              }
+            },
+            {
+              "at": 13,
+              "ease": "hold",
+              "v": {
+                "mouth": "smile"
+              }
+            },
+            {
+              "at": 16,
+              "ease": "hold",
+              "v": {
+                "mouth": "closed"
+              }
+            },
+            {
+              "at": 18,
+              "ease": "hold",
+              "v": {
+                "shoulderL": 41,
+                "elbowL": 51,
+                "head": 6
+              }
+            },
+            {
+              "at": 19,
+              "ease": "hold",
+              "v": {
+                "mouth": "smallO"
+              }
+            },
+            {
+              "at": 23,
+              "ease": "hold",
+              "v": {
+                "mouth": "wideOpen"
+              }
+            },
+            {
+              "at": 29,
+              "ease": "hold",
+              "v": {
+                "mouth": "closed"
+              }
+            },
+            {
+              "at": 39,
+              "ease": "hold",
+              "v": {
+                "gaze": 0
+              }
+            }
+          ],
+          "compact": true,
+          "cadence": 10
+        },
+        {
+          "id": "stepWatch3",
+          "type": "props",
+          "asset": "stepWatch",
+          "name": "Step watch",
+          "x": -6,
+          "y": 9,
+          "size": 39,
+          "dx": 0,
+          "dy": 0,
+          "rotation": 0,
+          "flip": false,
+          "mood": "neutral",
+          "mouth": "closed",
+          "view": "front",
+          "gaze": 0,
+          "pose": "idle",
+          "motion": "still",
+          "colors": {},
+          "autoBlink": false,
+          "keys": [],
+          "follow": "walker3",
+          "anchor": "hand-r",
+          "cadence": 10
+        }
+      ],
+      "sound": "step3"
+    },
+    {
+      "id": "scene4",
+      "name": "Update",
+      "note": "Hang on. My watch just updated.",
+      "caption": "Hang on. My watch just updated.",
+      "frames": 110,
+      "set": "park",
+      "zoom": 1.53,
+      "endZoom": 1.53,
+      "cx": 158,
+      "cy": 514,
+      "foreground": false,
+      "start": 0,
+      "span": 0,
+      "layers": [
+        {
+          "id": "walker4",
+          "type": "cast",
+          "asset": "spaGrant",
+          "name": "Oz",
+          "x": 137,
+          "y": 777,
+          "size": 420,
+          "dx": 0,
+          "dy": 0,
+          "rotation": 0,
+          "flip": false,
+          "mood": "worried",
+          "mouth": "closed",
+          "view": "front",
+          "gaze": 6,
+          "pose": "idle",
+          "motion": "still",
+          "colors": {},
+          "autoBlink": false,
+          "keys": [
+            {
+              "at": 0,
+              "ease": "hold",
+              "v": {
+                "head": 0,
+                "lift": 0,
+                "gaze": 0,
+                "gazeY": 0,
+                "shoulderL": 0,
+                "shoulderR": -29,
+                "elbowR": -81,
+                "mouth": "closed"
+              }
+            },
+            {
+              "at": 6,
+              "ease": "hold",
+              "v": {
+                "gaze": 7,
+                "gazeY": 10,
+                "shoulderR": -51,
+                "elbowR": -99,
+                "head": 7
+              }
+            },
+            {
+              "at": 14,
+              "ease": "hold",
+              "v": {
+                "mouth": "wideOpen",
+                "shoulderL": 62
+              }
+            },
+            {
+              "at": 21,
+              "ease": "hold",
+              "v": {
+                "mouth": "closed"
+              }
+            },
+            {
+              "at": 24,
+              "ease": "hold",
+              "v": {
+                "mouth": "smallO"
+              }
+            },
+            {
+              "at": 33,
+              "ease": "hold",
+              "v": {
+                "mouth": "closed"
+              }
+            },
+            {
+              "at": 36,
+              "ease": "hold",
+              "v": {
+                "shoulderL": 0
+              }
+            },
+            {
+              "at": 42,
+              "ease": "hold",
+              "v": {
+                "blink": true
+              }
+            },
+            {
+              "at": 45,
+              "ease": "hold",
+              "v": {
+                "blink": false
+              }
+            },
+            {
+              "at": 52,
+              "ease": "hold",
+              "v": {
+                "mouth": "wideOpen"
+              }
+            },
+            {
+              "at": 58,
+              "ease": "hold",
+              "v": {
+                "mouth": "smallO"
+              }
+            },
+            {
+              "at": 64,
+              "ease": "hold",
+              "v": {
+                "mouth": "smile"
+              }
+            },
+            {
+              "at": 68,
+              "ease": "hold",
+              "v": {
+                "mouth": "wideOpen"
+              }
+            },
+            {
+              "at": 73,
+              "ease": "hold",
+              "v": {
+                "mouth": "closed"
+              }
+            },
+            {
+              "at": 76,
+              "ease": "hold",
+              "v": {
+                "mouth": "wideOpen"
+              }
+            },
+            {
+              "at": 82,
+              "ease": "hold",
+              "v": {
+                "mouth": "closed"
+              }
+            },
+            {
+              "at": 86,
+              "ease": "hold",
+              "v": {
+                "mouth": "wideOpen"
+              }
+            },
+            {
+              "at": 91,
+              "ease": "hold",
+              "v": {
+                "mouth": "smile"
+              }
+            },
+            {
+              "at": 96,
+              "ease": "hold",
+              "v": {
+                "mouth": "closed",
+                "mood": "shocked",
+                "head": 0,
+                "lift": -7
+              }
+            },
+            {
+              "at": 99,
+              "ease": "hold",
+              "v": {
+                "lift": 0
+              }
+            }
+          ],
+          "compact": true,
+          "shoulderR": -40,
+          "elbowR": -85,
+          "cadence": 10
+        },
+        {
+          "id": "stepWatch4",
+          "type": "props",
+          "asset": "stepWatch",
+          "name": "Step watch",
+          "x": -6,
+          "y": 9,
+          "size": 39,
+          "dx": 0,
+          "dy": 0,
+          "rotation": 0,
+          "flip": false,
+          "mood": "neutral",
+          "mouth": "closed",
+          "view": "front",
+          "gaze": 0,
+          "pose": "idle",
+          "motion": "still",
+          "colors": {},
+          "autoBlink": false,
+          "keys": [],
+          "follow": "walker4",
+          "anchor": "hand-r",
+          "cadence": 10
+        }
+      ],
+      "sound": "step4"
+    },
+    {
+      "id": "scene5",
+      "name": "New record",
+      "note": "Thirty-eight thousand.",
+      "caption": "Thirty-eight thousand.",
+      "frames": 57,
+      "set": "park",
+      "zoom": 2,
+      "endZoom": 2,
+      "cx": 145,
+      "cy": 477,
+      "foreground": false,
+      "start": 0,
+      "span": 0,
+      "layers": [
+        {
+          "id": "walker5",
+          "type": "cast",
+          "asset": "spaGrant",
+          "name": "Oz",
+          "x": 137,
+          "y": 777,
+          "size": 420,
+          "dx": 0,
+          "dy": 0,
+          "rotation": 0,
+          "flip": false,
+          "mood": "shocked",
+          "mouth": "closed",
+          "view": "front",
+          "gaze": 6,
+          "pose": "idle",
+          "motion": "still",
+          "colors": {},
+          "autoBlink": false,
+          "keys": [
+            {
+              "at": 0,
+              "ease": "hold",
+              "v": {
+                "head": 0,
+                "lift": 0,
+                "gaze": 6,
+                "gazeY": 10,
+                "shoulderL": 0,
+                "shoulderR": -51,
+                "elbowR": -99,
+                "mouth": "closed"
+              }
+            },
+            {
+              "at": 6,
+              "ease": "hold",
+              "v": {
+                "mouth": "smallO"
+              }
+            },
+            {
+              "at": 11,
+              "ease": "hold",
+              "v": {
+                "mouth": "smile"
+              }
+            },
+            {
+              "at": 14,
+              "ease": "hold",
+              "v": {
+                "mouth": "wideOpen"
+              }
+            },
+            {
+              "at": 21,
+              "ease": "hold",
+              "v": {
+                "mouth": "closed"
+              }
+            },
+            {
+              "at": 26,
+              "ease": "hold",
+              "v": {
+                "mouth": "wideOpen"
+              }
+            },
+            {
+              "at": 33,
+              "ease": "hold",
+              "v": {
+                "mouth": "smallO"
+              }
+            },
+            {
+              "at": 39,
+              "ease": "hold",
+              "v": {
+                "mouth": "wideOpen"
+              }
+            },
+            {
+              "at": 45,
+              "ease": "hold",
+              "v": {
+                "mouth": "closed",
+                "gazeY": 0
+              }
+            }
+          ],
+          "compact": true,
+          "shoulderR": -40,
+          "elbowR": -85,
+          "cadence": 10
+        },
+        {
+          "id": "stepWatch5",
+          "type": "props",
+          "asset": "stepWatch",
+          "name": "Step watch",
+          "x": -6,
+          "y": 9,
+          "size": 39,
+          "dx": 0,
+          "dy": 0,
+          "rotation": 0,
+          "flip": false,
+          "mood": "neutral",
+          "mouth": "closed",
+          "view": "front",
+          "gaze": 0,
+          "pose": "idle",
+          "motion": "still",
+          "colors": {},
+          "autoBlink": false,
+          "keys": [],
+          "follow": "walker5",
+          "anchor": "hand-r",
+          "cadence": 10
+        }
+      ],
+      "sound": "step5"
+    },
+    {
+      "id": "scene6",
+      "name": "Steps?",
+      "note": "Steps?",
+      "caption": "Steps?",
+      "frames": 37,
+      "set": "park",
+      "zoom": 2,
+      "endZoom": 2,
+      "cx": 399,
+      "cy": 477,
+      "foreground": false,
+      "start": 0,
+      "span": 0,
+      "layers": [
+        {
+          "id": "stenz6",
+          "type": "cast",
+          "asset": "stenz",
+          "name": "Stenz",
+          "x": 402,
+          "y": 777,
+          "size": 417,
+          "dx": 0,
+          "dy": 0,
+          "rotation": 0,
+          "flip": true,
+          "mood": "shocked",
+          "mouth": "closed",
+          "view": "front",
+          "gaze": 6,
+          "pose": "idle",
+          "motion": "still",
+          "colors": {},
+          "autoBlink": false,
+          "keys": [
+            {
+              "at": 0,
+              "ease": "hold",
+              "v": {
+                "head": 0,
+                "lift": 0,
+                "gaze": 6,
+                "gazeY": 0,
+                "shoulderL": 0,
+                "shoulderR": 0,
+                "elbowR": 0,
+                "mouth": "closed",
+                "mood": "annoyed"
+              }
+            },
+            {
+              "at": 5,
+              "ease": "hold",
+              "v": {
+                "mouth": "smile"
+              }
+            },
+            {
+              "at": 9,
+              "ease": "hold",
+              "v": {
+                "mouth": "wideOpen",
+                "head": 8,
+                "mood": "worried"
+              }
+            },
+            {
+              "at": 16,
+              "ease": "hold",
+              "v": {
+                "mouth": "closed"
+              }
+            },
+            {
+              "at": 20,
+              "ease": "hold",
+              "v": {
+                "mouth": "smile"
+              }
+            },
+            {
+              "at": 25,
+              "ease": "hold",
+              "v": {
+                "mouth": "closed"
+              }
+            }
+          ],
+          "compact": true,
+          "cadence": 10
+        }
+      ],
+      "sound": "step6"
+    },
+    {
+      "id": "scene7",
+      "name": "Feet.",
+      "note": "Feet.",
+      "caption": "Feet.",
+      "frames": 45,
+      "set": "park",
+      "zoom": 2.28,
+      "endZoom": 2.28,
+      "cx": 141,
+      "cy": 479,
+      "foreground": false,
+      "start": 0,
+      "span": 0,
+      "layers": [
+        {
+          "id": "walker7",
+          "type": "cast",
+          "asset": "spaGrant",
+          "name": "Oz",
+          "x": 137,
+          "y": 777,
+          "size": 420,
+          "dx": 0,
+          "dy": 0,
+          "rotation": 0,
+          "flip": false,
+          "mood": "shocked",
+          "mouth": "closed",
+          "view": "front",
+          "gaze": 6,
+          "pose": "idle",
+          "motion": "still",
+          "colors": {},
+          "autoBlink": false,
+          "keys": [
+            {
+              "at": 0,
+              "ease": "hold",
+              "v": {
+                "head": 0,
+                "lift": 0,
+                "gaze": 6,
+                "gazeY": 0,
+                "shoulderL": 0,
+                "shoulderR": -51,
+                "elbowR": -99,
+                "mouth": "closed"
+              }
+            },
+            {
+              "at": 10,
+              "ease": "hold",
+              "v": {
+                "mouth": "smallO"
+              }
+            },
+            {
+              "at": 14,
+              "ease": "hold",
+              "v": {
+                "mouth": "wideOpen"
+              }
+            },
+            {
+              "at": 18,
+              "ease": "hold",
+              "v": {
+                "mouth": "smallO"
+              }
+            },
+            {
+              "at": 25,
+              "ease": "hold",
+              "v": {
+                "mouth": "closed"
+              }
+            },
+            {
+              "at": 30,
+              "ease": "hold",
+              "v": {
+                "gaze": 0,
+                "gazeY": -10,
+                "head": -4
+              }
+            }
+          ],
+          "compact": true,
+          "shoulderR": -40,
+          "elbowR": -85,
+          "cadence": 10
+        },
+        {
+          "id": "stepWatch7",
+          "type": "props",
+          "asset": "stepWatch",
+          "name": "Step watch",
+          "x": -6,
+          "y": 9,
+          "size": 39,
+          "dx": 0,
+          "dy": 0,
+          "rotation": 0,
+          "flip": false,
+          "mood": "neutral",
+          "mouth": "closed",
+          "view": "front",
+          "gaze": 0,
+          "pose": "idle",
+          "motion": "still",
+          "colors": {},
+          "autoBlink": false,
+          "keys": [],
+          "follow": "walker7",
+          "anchor": "hand-r",
+          "cadence": 10
+        }
+      ],
+      "sound": "step7"
+    },
+    {
+      "id": "scene8",
+      "name": "First class",
+      "note": "",
+      "caption": "",
+      "frames": 72,
+      "set": "firstClass",
+      "zoom": 1,
+      "endZoom": 1,
+      "cx": 270,
+      "cy": 480,
+      "foreground": false,
+      "start": 0,
+      "span": 0,
+      "layers": [
+        {
+          "id": "skyDog8",
+          "type": "props",
+          "asset": "skyDog",
+          "name": "Buddy",
+          "x": 157,
+          "y": 557,
+          "size": 399,
+          "dx": 0,
+          "dy": 0,
+          "rotation": 0,
+          "flip": false,
+          "mood": "neutral",
+          "mouth": "closed",
+          "view": "front",
+          "gaze": 0,
+          "pose": "idle",
+          "motion": "still",
+          "colors": {},
+          "autoBlink": false,
+          "keys": [
+            {
+              "at": 0,
+              "ease": "hold",
+              "v": {
+                "rotation": 0,
+                "y": 557
+              }
+            },
+            {
+              "at": 45,
+              "ease": "hold",
+              "v": {
+                "rotation": -9,
+                "y": 552
+              }
+            },
+            {
+              "at": 48,
+              "ease": "hold",
+              "v": {
+                "rotation": -6,
+                "y": 557
+              }
+            }
+          ],
+          "cadence": 10
+        }
+      ],
+      "sound": "step8"
+    }
+  ]
+}

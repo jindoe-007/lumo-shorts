@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="800" viewBox="0 0 320 400">
+<g stroke="#452b26" stroke-width="4" stroke-linejoin="round">
+<path fill="#b66027" d="M205 337Q250 350 288 264Q333 304 271 363L213 369Z"/>
+<path fill="#e79a47" d="M83 183Q34 275 59 374L244 370Q270 283 222 173Z"/>
+<ellipse cx="152" cy="298" rx="61" ry="81" fill="#ffdfa1" stroke="none"/>
+<path fill="#efaa55" d="M49 73L32 10Q75 8 104 56Q152 27 208 51Q236 9 278 9L265 94Q305 199 180 230Q21 236 49 73Z"/>
+<path fill="#7e3a23" d="M52 32L61 82L86 61ZM256 30L226 62L250 81Z"/>
+<path fill="#fff2ca" stroke="none" d="M131 55Q162 39 176 54L171 138Q274 138 227 192Q155 245 95 189Q65 144 142 132Z"/>
+<path d="M48 91L270 81L267 101L254 103Q248 160 185 142L166 107L149 107Q132 168 79 143L59 107L48 107Z" fill="#172334"/>
+<path fill="#6990a8" stroke="none" d="M77 105H99L119 137H103ZM184 99H206L226 132H210Z"/>
+<path fill="#231c25" d="M137 152Q153 143 185 150Q176 183 153 170Z"/>
+<path fill="none" d="M119 177Q147 203 161 173Q183 197 207 174"/>
+<path fill="#df5342" d="M67 203Q149 234 238 199L237 226Q147 264 65 228Z"/>
+<g transform="rotate(-7 158 270)">
+<rect x="121" y="214" width="79" height="127" rx="12" fill="#18263c"/>
+<rect x="127" y="220" width="67" height="112" rx="8" fill="#193953" stroke="none"/>
+<circle cx="160" cy="260" r="25" fill="none" stroke="#84e697" stroke-width="5"/>
+<path fill="#fff" stroke="none" d="M140 263L151 258L154 242L159 240L163 255L178 249L181 253L164 266L163 279L159 280L154 270L144 269Z"/>
+<text x="160" y="307" font-size="13" stroke="none" fill="#fff" text-anchor="middle" font-family="Arial" font-weight="bold">38,000</text>
+<text x="160" y="322" font-size="11" stroke="none" fill="#8aebaa" text-anchor="middle" font-family="Arial">FT</text></g>
+<g fill="#ffdd9e"><ellipse cx="84" cy="374" rx="50" ry="23"/><ellipse cx="227" cy="374" rx="51" ry="23"/></g></g></svg>
